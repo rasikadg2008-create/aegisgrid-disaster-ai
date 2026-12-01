@@ -1,0 +1,1304 @@
+MASTER BUILD PROMPT — AGENTIC AI DISASTER INTELLIGENCE & EMERGENCY RESPONSE PLATFORM
+
+ROLE
+
+Act as a senior full-stack engineer, AI engineer, geospatial developer, security engineer, UI/UX designer, and QA engineer working together.
+
+Build a complete, dynamic, hackathon-ready web application for the problem statement:
+
+Agentic AI-Powered Disaster Assessment and Emergency Response System
+
+The goal is not to create a static dashboard or UI mockup. Build a functional web application with a professional interface, real interactions, modular architecture, secure API integration, testing, and a working end-to-end disaster analysis workflow.
+
+The application should be beginner-maintainable, well documented, and easy to run locally.
+
+---
+
+1. CORE PRODUCT OBJECTIVE
+
+Build a disaster intelligence platform that helps emergency response personnel understand disaster situations using:
+
+- Satellite imagery
+- Drone/UAV images and videos
+- Uploaded disaster images
+- Geographic information
+- Maps and road networks
+- Nearby hospitals and critical facilities
+- Population/area information where available
+- Emergency response resources
+
+The system should:
+
+1. Collect and combine data.
+2. Analyse images and videos.
+3. Detect objects and possible damage.
+4. Identify affected areas.
+5. Perform geospatial analysis.
+6. Coordinate specialized AI agents.
+7. Prioritize affected locations.
+8. Recommend emergency response resources.
+9. Display results on an interactive map.
+10. Generate downloadable reports.
+
+
+---
+
+2. TECHNOLOGY STACK
+
+Use a modern, stable, maintainable stack.
+
+Frontend
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Accessible reusable components
+- Lucide icons
+
+Backend
+
+- Node.js
+- Express OR a suitable lightweight backend integrated with the selected frontend architecture
+- TypeScript where practical
+- REST API endpoints
+- Server-side Gemini API integration
+
+AI
+
+- Google Gemini API
+- Official Google Gen AI SDK
+- Multimodal image analysis
+- Structured JSON outputs where supported
+- Separate modular agent roles
+
+Maps and geospatial tools
+
+- Leaflet
+- React Leaflet
+- OpenStreetMap tiles
+- GeoJSON
+- Turf.js for spatial calculations
+- Nominatim geocoding only with appropriate usage limits and attribution
+- Routing integration through a suitable routing service when available
+- Keep the mapping and routing providers modular and replaceable
+
+Data handling
+
+- JSON
+- GeoJSON
+- CSV
+- Local development storage where appropriate
+- Create an abstraction for future database integration
+
+Do not install unnecessary packages.
+
+Before selecting packages, check compatibility and use stable maintained versions.
+
+---
+
+3. APPLICATION DESIGN
+
+Create a modern disaster-response command dashboard.
+
+Design direction:
+
+- Professional emergency intelligence platform
+- Clean, modern, premium SaaS dashboard
+- Dark navy / slate base with clear high-contrast content
+- Cyan/blue accent colors
+- Critical alerts use restrained red
+- Warning states use amber
+- Clear visual hierarchy
+- Responsive desktop, tablet, and mobile layouts
+- Smooth but subtle animations
+- No excessive gradients
+- No clutter
+- No decorative charts without meaningful data
+- Use consistent spacing, typography, cards and controls
+
+The interface must look like a real emergency intelligence application, not a generic AI chatbot.
+
+---
+
+4. APPLICATION PAGES AND NAVIGATION
+
+Implement the following pages or navigation sections:
+
+A. Command Center
+
+Show:
+
+- Total analysed incidents
+- Critical zones
+- High-risk zones
+- Areas under monitoring
+- Detected objects
+- Available response teams
+- Resources available
+- Recent analysis activity
+- Active disaster scenarios
+
+All metrics must update from application state or backend data.
+
+Avoid permanently hardcoded dashboard metrics.
+
+Provide a demo mode with sample data, clearly labelled.
+
+B. Disaster Analysis Workspace
+
+Allow users to:
+
+- Upload images
+- Upload supported videos
+- Drag and drop files
+- Preview uploaded files
+- Enter disaster location
+- Enter latitude and longitude optionally
+- Enter disaster type
+- Enter scenario description
+- Select analysis options
+- Start analysis
+- View analysis progress
+- View results
+- Retry failed analysis
+
+Support common image formats and videos within reasonable size limits.
+
+Provide validation and friendly error messages.
+
+C. Interactive Disaster Map
+
+Create an interactive GIS-style map.
+
+Features:
+
+- Zoom and pan
+- Layer control
+- Incident markers
+- Risk zone overlays
+- Detected objects
+- Hospitals
+- Emergency shelters
+- Important facilities
+- Roads
+- Resource locations
+- Popup details
+- Legend
+- Filter by severity
+- Filter by object type
+- Select a marker to view analysis details
+
+Use real map tiles from a suitable provider.
+
+Clearly display map attribution.
+
+Do not fabricate real facility locations.
+
+If sample coordinates are used, identify them as demo data.
+
+D. AI Agent Analysis
+
+Create a visual AI agent workspace showing agents and their tasks.
+
+Implement the following specialized agent modules:
+
+Agent 1: Image Intelligence Agent
+
+Tasks:
+
+- Analyse uploaded images
+- Identify visible objects
+- Identify possible flood/fire/storm damage
+- Identify visible roads, buildings, vehicles and other relevant features
+- Produce a structured output
+- Explain visual evidence and uncertainty
+
+Agent 2: Damage Assessment Agent
+
+Tasks:
+
+- Assess visible damage
+- Categorize damage as:
+  - No obvious damage
+  - Low
+  - Moderate
+  - Severe
+  - Unknown / insufficient evidence
+- Explain the evidence for each assessment
+- Avoid unsupported conclusions
+
+Agent 3: Geospatial Intelligence Agent
+
+Tasks:
+
+- Process available coordinates
+- Read supported metadata if available
+- Associate detections with geographic locations only when supported by data
+- Analyse distances
+- Identify nearby mapped facilities
+- Work with GeoJSON
+- Flag missing location data
+
+IMPORTANT:
+
+An uploaded image without GPS, camera pose, ground control points, or other valid location information cannot automatically provide accurate real-world coordinates.
+
+Do not invent latitude or longitude.
+
+When precise georeferencing is not possible, mark the result:
+
+"Geolocation unavailable — approximate incident location only."
+
+Agent 4: Accessibility and Spatial Analysis Agent
+
+Tasks:
+
+- Analyse geographic relationships
+- Identify nearby roads
+- Identify nearby critical facilities
+- Use road/accessibility information when available
+- Highlight possible route constraints
+- Report missing road data
+- Explain spatial findings
+
+Do not claim roads are blocked unless evidence or reliable data supports it.
+
+Agent 5: Emergency Priority Agent
+
+Rank affected locations using explainable criteria such as:
+
+- Evidence of people in danger
+- Visible infrastructure damage
+- Flood/fire impact
+- Nearby critical facilities
+- Accessibility
+- Severity
+- Data confidence
+
+Output:
+
+- Priority score
+- Priority category
+- Reasons for priority
+- Uncertainty
+- Evidence used
+
+Make priority scoring transparent and configurable.
+
+Agent 6: Response Planning Agent
+
+Recommend possible response actions.
+
+Consider:
+
+- Rescue teams
+- Medical teams
+- Ambulances
+- Boats where relevant
+- Food and water
+- Medical supplies
+- Temporary shelters
+- Evacuation support
+- Alternative access routes
+
+Show:
+
+- Recommended action
+- Resource type
+- Suggested destination
+- Reason for recommendation
+- Priority
+- Confidence
+- Human review status
+
+AI recommendations must be decision-support only, never autonomous real-world dispatch.
+
+Agent Orchestrator
+
+Create an Agent Orchestrator module.
+
+It should:
+
+1. Receive a user analysis request.
+2. Validate the data.
+3. Coordinate specialized agents.
+4. Pass outputs between agents where necessary.
+5. Track execution states.
+6. Handle errors from individual agents.
+7. Combine agent outputs.
+8. Generate final incident assessment.
+9. Return structured data to the frontend.
+
+Do not create fake agents that only appear as cards.
+
+Agents must have actual modular functions, schemas, inputs and outputs.
+
+Where a full multi-agent execution is not implemented, clearly label the orchestration as a prototype and explain what is actually happening.
+
+Use a structured workflow rather than uncontrolled recursive agent calls.
+
+---
+
+5. MULTIMODAL AND MULTISOURCE DATA
+
+Create a data ingestion layer supporting:
+
+Image data
+
+- JPEG
+- PNG
+- WebP where supported
+
+Video
+
+- MP4 where supported
+- Extract frames at configurable intervals
+- Limit frame count and file size
+- Avoid loading entire large videos into memory
+- Provide processing progress
+
+Geographic data
+
+- GeoJSON
+- CSV with coordinates
+- Latitude/longitude
+- Incident locations
+- Road and facility datasets
+
+Temporal data
+
+- Capture timestamp
+- Upload timestamp
+- Analysis timestamp
+- Comparison of multiple images from different times
+
+Support a multi-temporal comparison mode:
+
+- Image A: earlier time
+- Image B: later time
+- Identify visible changes
+- Explain comparison limitations
+- Do not claim a change occurred unless supported by the imagery
+
+Create reusable parsers and validators.
+
+---
+
+6. GEMINI API INTEGRATION
+
+Integrate Google's Gemini API properly.
+
+Use the official Google Gen AI SDK.
+
+Create a dedicated server-side AI service.
+
+Requirements:
+
+- API key must never be exposed in frontend code
+- API key must never be placed in Git
+- All Gemini requests must pass through the server
+- Use environment variables
+- Create ".env.example"
+- Validate missing API key gracefully
+- Provide understandable error messages
+- Implement request timeout
+- Implement error handling
+- Implement reasonable rate limiting
+- Implement file size restrictions
+- Avoid sending unnecessary user data
+- Do not log secrets
+- Avoid unlimited retries
+- Make model configuration easy to change
+
+Environment variable:
+
+"GEMINI_API_KEY"
+
+Optional model configuration:
+
+"GEMINI_MODEL"
+
+Use a suitable current Gemini model that supports multimodal input, but make the model configurable through environment variables.
+
+Create a Gemini service abstraction so the model can be changed without rewriting the application.
+
+The backend must validate AI responses before returning them to the frontend.
+
+Use structured response schemas or JSON validation wherever supported.
+
+Do not trust AI output blindly.
+
+---
+
+7. AI OUTPUT STRUCTURE
+
+Create typed data structures and validated schemas for:
+
+Incident
+
+- incidentId
+- incidentName
+- disasterType
+- description
+- location
+- coordinates
+- createdAt
+- status
+
+Detection
+
+- detectionId
+- objectClass
+- boundingBox
+- confidence
+- imageId
+- timestamp
+- coordinates if available
+- geolocationStatus
+- evidenceDescription
+
+Damage Assessment
+
+- damageCategory
+- severity
+- affectedInfrastructure
+- evidence
+- confidence
+- limitations
+
+Agent Result
+
+- agentId
+- agentName
+- status
+- startTime
+- completionTime
+- result
+- warnings
+- errors
+
+Priority Assessment
+
+- score
+- category
+- reasons
+- uncertainty
+- supportingEvidence
+
+Resource Recommendation
+
+- resourceType
+- quantitySuggestion
+- destination
+- rationale
+- priority
+- confidence
+- requiresHumanApproval
+
+Use proper TypeScript types and runtime schema validation.
+
+---
+
+8. COMPUTER VISION
+
+Implement a computer-vision integration layer.
+
+The system should support:
+
+- Object detection
+- People detection where supported
+- Vehicle detection
+- Building detection
+- Flooded area assessment
+- Infrastructure damage assessment
+- Bounding-box visualization
+- Confidence values
+- Image annotations
+
+Important:
+
+Gemini image interpretation is not automatically equivalent to a dedicated trained object-detection model.
+
+Do not falsely claim exact bounding boxes, precise counts, or verified detections unless a suitable model actually provides them.
+
+Design the code so that a dedicated computer vision model can later be connected.
+
+Provide an interface such as:
+
+- VisionProvider
+- GeminiVisionProvider
+- FutureObjectDetectionProvider
+
+If a detection model is not integrated, display:
+
+"AI visual assessment — not a verified object-detection model."
+
+Do not fabricate detection accuracy.
+
+---
+
+9. GEOREFERENCING
+
+Implement a georeferencing module.
+
+Support:
+
+- Latitude
+- Longitude
+- GPS metadata where available
+- UAV GNSS metadata where available
+- Camera orientation metadata where available
+- Image dimensions
+- Timestamp
+- Bounding box
+- GeoJSON conversion
+
+The system should distinguish:
+
+1. Verified coordinates from supplied GPS or trusted geographic data
+2. Approximate incident coordinates
+3. Coordinates inferred from user input
+4. Unknown location
+
+Do not pretend that image pixel coordinates automatically map to real-world coordinates.
+
+Create an extensible module for camera-based georeferencing calculations.
+
+If camera intrinsic parameters, camera orientation, GNSS and sufficient reference information are missing, report that accurate georeferencing cannot be completed.
+
+Include a georeferencing validation page or panel.
+
+Where validation data exists, calculate mean positional error in metres.
+
+Target:
+
+10 metres mean positional error
+
+This is an evaluation target only. Do not claim the system achieves it unless test data supports it.
+
+---
+
+10. GIS AND SPATIAL ANALYSIS
+
+Create a geospatial utility module.
+
+Features:
+
+- GeoJSON parsing
+- GeoJSON generation
+- CSV export
+- Coordinate validation
+- Distance calculations
+- Point-in-polygon
+- Area calculations where appropriate
+- Nearby facility analysis
+- Map overlays
+- Spatial filtering
+- Location clustering where useful
+
+Use Turf.js or another suitable maintained library for client-side spatial operations.
+
+Integrate a geospatial tool/provider architecture.
+
+Where API integrations are available, use modular provider interfaces for:
+
+- Geocoding
+- Routing
+- Road networks
+- Critical facility discovery
+- Geographic data
+- Satellite imagery providers
+
+Do not assume all external GIS APIs are free or have unlimited access.
+
+Provide graceful fallbacks when an API is unavailable.
+
+---
+
+11. DATA SOURCE AND INTEGRATION ARCHITECTURE
+
+Create provider interfaces instead of tightly coupling the application to one service.
+
+Possible integrations:
+
+- OpenStreetMap
+- Leaflet
+- Nominatim
+- Routing API
+- GeoJSON datasets
+- Google Gemini
+- Satellite imagery providers
+- Disaster data providers
+- Public datasets
+- Future ISRO/EO data integration
+
+Create an integration settings page.
+
+Display:
+
+- Provider name
+- Connection status
+- API configuration status
+- Data availability
+- Last successful request
+- Error state
+- Whether the provider is real, simulated, or unavailable
+
+Do not claim live ISRO satellite access unless it is actually connected and working.
+
+Use a provider abstraction to allow future integration with real satellite imagery, SAR and hyperspectral datasets.
+
+---
+
+12. RESOURCE PLANNING MODULE
+
+Create a resource planning page.
+
+Display resources such as:
+
+- Rescue teams
+- Medical teams
+- Ambulances
+- Rescue vehicles
+- Boats
+- Food supplies
+- Drinking water
+- Medical kits
+- Shelters
+
+Allow:
+
+- Adding resources
+- Editing resources
+- Updating availability
+- Viewing resource locations
+- Linking resources to incidents
+- Viewing recommended allocations
+
+Create a resource recommendation engine that combines:
+
+- Incident priority
+- Severity
+- Resource availability
+- Distance where available
+- Accessibility
+- Facility proximity
+
+Recommendations must explain why they were made.
+
+Never automatically dispatch resources.
+
+Include:
+
+"Human approval required before deployment."
+
+---
+
+13. REPORTING AND EXPORTS
+
+Create an incident report page.
+
+Include:
+
+- Incident summary
+- Disaster type
+- Analysis time
+- Input sources
+- AI agents involved
+- Object detections
+- Damage assessments
+- Geographic information
+- Priority zones
+- Resource recommendations
+- Confidence levels
+- Limitations
+- Human review status
+
+Allow export to:
+
+- CSV
+- GeoJSON
+- Printable report
+- JSON
+
+For GeoJSON, correctly structure geographic features and properties.
+
+For CSV, include:
+
+- Object class
+- Bounding box
+- Confidence
+- Latitude
+- Longitude
+- Timestamp
+- Geolocation status
+- Incident ID
+
+If coordinates are unknown, leave them empty and label the status correctly. Never invent them.
+
+---
+
+14. DYNAMIC APPLICATION REQUIREMENTS
+
+The application must not be static.
+
+Implement:
+
+- Functional navigation
+- Working file uploads
+- Real file previews
+- Working form inputs
+- Loading states
+- Progress states
+- Error states
+- Retry
+- Search
+- Filters
+- Sorting
+- Map interaction
+- Layer toggles
+- Marker selection
+- Data refresh
+- Dynamic dashboard cards
+- Dynamic charts
+- Agent execution status
+- Export functionality
+- Responsive layouts
+
+Persist demo data appropriately using local storage or a suitable lightweight storage layer.
+
+Do not make buttons that do nothing.
+
+If a feature is not implemented, disable it with a clear explanation rather than pretending it works.
+
+---
+
+15. SECURITY REQUIREMENTS
+
+Follow secure coding practices.
+
+API security
+
+- Never expose API keys in client code
+- Use backend environment variables
+- Do not commit ".env"
+- Provide ".env.example"
+- Validate every API input
+- Limit request size
+- Limit file uploads
+- Restrict allowed file types
+- Sanitize file names
+- Prevent path traversal
+- Avoid unsafe file execution
+- Implement rate limiting
+- Use appropriate CORS restrictions
+- Avoid leaking backend error details
+- Do not trust client-side validation alone
+
+AI security
+
+- Treat uploaded image metadata and user text as untrusted input
+- Protect against prompt injection in user-provided content
+- Keep system instructions separate from uploaded content
+- Never let AI output execute as code
+- Validate structured AI output
+- Prevent unsafe autonomous actions
+- Require human approval for response plans
+- Do not automatically send emergency messages or dispatch resources
+
+Privacy
+
+- Minimize personal data
+- Do not identify individuals from disaster imagery
+- Do not create unnecessary face recognition
+- Avoid storing uploaded images indefinitely
+- Provide a clear data deletion option
+- Clearly communicate what data is uploaded to Gemini
+
+General
+
+- Keep dependencies updated
+- Avoid insecure packages
+- Avoid unsafe HTML rendering
+- Use secure defaults
+- Add security comments for sensitive functionality
+
+---
+
+16. CODE QUALITY REQUIREMENTS
+
+Use clean, maintainable code.
+
+- TypeScript strict mode
+- Avoid "any" wherever possible
+- Modular architecture
+- Reusable components
+- Separation of concerns
+- Proper error handling
+- Consistent naming
+- No giant components
+- No duplicate code
+- No unnecessary dependencies
+- No unused variables
+- No console errors
+- No placeholder TODOs for core required functionality
+- No hardcoded secrets
+- Avoid unnecessary abstractions
+- Document important complex functions
+- Maintain clear frontend/backend boundaries
+
+Organize code into logical folders.
+
+Example architecture:
+
+src/
+components/
+pages/
+features/
+incidents/
+analysis/
+agents/
+maps/
+resources/
+reports/
+services/
+hooks/
+types/
+utils/
+schemas/
+
+server/
+routes/
+services/
+gemini/
+agents/
+vision/
+geospatial/
+routing/
+resources/
+middleware/
+schemas/
+utils/
+
+Adapt the architecture to the project if needed, but keep it understandable.
+
+---
+
+17. HTML, SEMANTICS AND ACCESSIBILITY
+
+Follow modern HTML standards and accessibility practices.
+
+- Use semantic HTML5
+- Correct heading hierarchy
+- Header, main, nav, section, aside and footer where appropriate
+- Use buttons for actions
+- Use links for navigation
+- Do not use clickable divs as buttons
+- Label every form field
+- Accessible keyboard navigation
+- Visible focus indicators
+- Accessible modal dialogs
+- Screen-reader friendly status updates
+- Accessible map controls
+- Alternative text for meaningful images
+- Appropriate ARIA attributes only when needed
+- Accessible error messages
+- Color contrast meeting WCAG AA where practical
+- Do not communicate severity using color alone
+- Support reduced motion preferences
+- Responsive design
+- Use appropriate alt text
+- Avoid inaccessible custom controls
+
+Aim for WCAG 2.2 AA.
+
+---
+
+18. PERFORMANCE AND EFFICIENCY
+
+Optimize for a smooth experience on average laptops and mobile devices.
+
+- Lazy-load heavy components
+- Avoid unnecessarily large bundles
+- Avoid repeated API calls
+- Debounce search
+- Cache appropriate responses
+- Limit map marker rendering when necessary
+- Use pagination or virtualization for large datasets
+- Avoid unnecessary React re-renders
+- Compress or resize uploaded images where appropriate
+- Process videos incrementally
+- Limit video frames sent to Gemini
+- Respect API quotas
+- Avoid excessive Gemini requests
+- Provide loading indicators
+- Use async operations correctly
+- Clean up temporary files
+- Handle timeouts
+- Avoid memory leaks
+
+Create a lightweight performance strategy.
+
+---
+
+19. TESTING REQUIREMENTS
+
+Implement real tests.
+
+Unit tests
+
+Test:
+
+- Coordinate validation
+- GeoJSON generation
+- Distance calculations
+- Priority scoring
+- Damage category validation
+- Resource recommendation logic
+- Input validation
+- File validation
+- Agent orchestration
+
+Integration tests
+
+Test:
+
+- Backend API endpoints
+- Gemini service handling
+- Invalid API key handling
+- Malformed AI responses
+- Upload validation
+- Agent orchestration
+- Report export
+
+Frontend tests
+
+Test:
+
+- Navigation
+- Forms
+- File uploads
+- Loading states
+- Errors
+- Filters
+- Map interactions where testable
+- Export interactions
+
+End-to-end tests
+
+Use Playwright where practical.
+
+Test the most important user workflow:
+
+1. Open the application
+2. Enter a disaster scenario
+3. Upload a sample image
+4. Start analysis
+5. Observe agent execution
+6. View results
+7. View map
+8. Review priority
+9. Review recommendations
+10. Export a report
+
+Do not claim tests passed unless they were actually executed.
+
+---
+
+20. DEMO MODE
+
+Create a complete demo mode that works without external API keys.
+
+Demo mode should provide:
+
+- Sample flood scenario
+- Sample earthquake scenario
+- Sample cyclone scenario
+- Sample uploaded imagery
+- Sample detections
+- Sample map markers
+- Sample AI agent results
+- Sample damage assessments
+- Sample priority zones
+- Sample resources
+- Sample recommendations
+- Sample report exports
+
+All simulated results must have a visible label:
+
+DEMO / SIMULATED DATA
+
+The user must be able to switch between:
+
+- Demo mode
+- Live AI mode
+
+Live AI mode must report whether Gemini is connected and working.
+
+Do not silently fall back from live analysis to fake results.
+
+If live AI fails, show an error and optionally offer to switch to demo mode.
+
+---
+
+21. MAIN USER WORKFLOW
+
+Make this the primary working flow:
+
+Step 1
+
+User opens the Disaster Command Center.
+
+Step 2
+
+User creates an incident:
+
+- Incident name
+- Disaster type
+- Location
+- Description
+- Date/time
+
+Step 3
+
+User uploads satellite/drone imagery or video.
+
+Step 4
+
+System validates the input.
+
+Step 5
+
+AI orchestrator starts its agents.
+
+Step 6
+
+Agents perform their respective analysis.
+
+Step 7
+
+System combines agent results.
+
+Step 8
+
+System creates:
+
+- Damage assessment
+- Detection results
+- Priority zones
+- Geographic analysis
+- Response recommendations
+
+Step 9
+
+Results appear in:
+
+- Dashboard
+- Interactive map
+- Agent workspace
+- Incident detail page
+
+Step 10
+
+User exports the assessment.
+
+---
+
+22. ERROR HANDLING
+
+Handle:
+
+- No API key
+- Invalid API key
+- Gemini quota exceeded
+- Gemini unavailable
+- Network failure
+- Invalid image
+- Unsupported file
+- Oversized upload
+- Malformed JSON
+- Missing coordinates
+- Invalid coordinates
+- Empty analysis
+- Agent failure
+- Map provider unavailable
+- Routing provider unavailable
+- Export failure
+
+Provide helpful messages and retry options.
+
+Do not crash the application because one agent or provider failed.
+
+---
+
+23. DOCUMENTATION
+
+Create:
+
+- README.md
+- Setup instructions
+- Installation commands
+- How to start frontend
+- How to start backend
+- Environment variable instructions
+- Gemini API key setup instructions
+- Map provider information
+- Architecture explanation
+- Agent workflow explanation
+- Testing instructions
+- Demo mode explanation
+- Real versus simulated feature table
+- Known limitations
+- Security information
+
+Include ".env.example" but never include an actual API key.
+
+The project should be understandable to a beginner developer.
+
+---
+
+24. DEVELOPMENT EXECUTION STRATEGY
+
+Do not attempt to generate the entire application in one uncontrolled code dump.
+
+First:
+
+1. Inspect the existing project.
+2. Identify its framework and current structure.
+3. Preserve useful existing files.
+4. Plan the architecture.
+5. Identify missing dependencies.
+6. Implement the application in phases.
+
+Phase 1 — Foundation
+
+- Project structure
+- Frontend
+- Backend
+- Design system
+- Navigation
+- Responsive layout
+
+Phase 2 — Core application
+
+- Incident creation
+- Upload
+- File validation
+- Dashboard state
+- Demo mode
+
+Phase 3 — AI integration
+
+- Secure Gemini backend
+- Multimodal analysis
+- Typed output
+- Agent orchestrator
+- Agent modules
+
+Phase 4 — GIS
+
+- Interactive map
+- GeoJSON
+- Spatial analysis
+- Geographic filters
+- Facility integration
+
+Phase 5 — Response planning
+
+- Priority scoring
+- Resource planning
+- Recommendations
+- Human approval workflow
+
+Phase 6 — Exports
+
+- CSV
+- GeoJSON
+- JSON
+- Printable report
+
+Phase 7 — Quality
+
+- Testing
+- Security review
+- Accessibility review
+- Performance review
+- Bug fixing
+
+After each phase:
+
+- Run the application
+- Check the browser
+- Check the terminal
+- Fix errors before moving forward
+- Avoid breaking previously completed functionality
+
+---
+
+25. FINAL ACCEPTANCE CRITERIA
+
+The application is considered complete only when:
+
+- It starts successfully.
+- Frontend and backend work.
+- Navigation is functional.
+- Demo mode works without API keys.
+- Gemini integration is securely configured.
+- Image upload works.
+- AI analysis can run when configured.
+- AI agents are modular and actually execute their functions.
+- Agent results are visible.
+- Map works.
+- Map layers can be toggled.
+- Incident markers work.
+- Geographic analysis is implemented where data supports it.
+- Priority results have explanations.
+- Resource recommendations are shown.
+- Export functions work.
+- GeoJSON output is valid.
+- CSV output works.
+- Responsive layout works.
+- Accessibility basics are implemented.
+- Security checks are performed.
+- Tests are created and executed.
+- Errors are handled.
+- Simulated features are clearly labelled.
+- No secrets are exposed.
+- README instructions are complete.
+
+---
+
+26. IMPORTANT INSTRUCTIONS TO THE CODING AGENT
+
+Prioritize functionality over decorative complexity.
+
+Do not:
+
+- Create a static dashboard pretending to be functional
+- Generate fake AI detections without labeling them
+- Invent real GPS coordinates
+- Claim real satellite access without integration
+- Claim object detection without a detection model
+- Claim 10-metre georeferencing accuracy without validation
+- Use frontend API keys
+- Ignore security
+- Ignore testing
+- Leave broken buttons
+- Remove existing working functionality
+- Overcomplicate the code unnecessarily
+- Install unnecessary libraries
+
+Do:
+
+- Build a complete working prototype
+- Use real API integrations when configured
+- Use demo data when API integrations are unavailable
+- Clearly label simulated data
+- Use modular architecture
+- Keep code readable
+- Make the UI dynamic
+- Test the application
+- Explain what is working and what is not
+
+Begin by inspecting the project, creating a development plan, and then implementing Phase 1. Continue through the phases systematically, verifying the application as you go. Do not stop after creating the UI.
