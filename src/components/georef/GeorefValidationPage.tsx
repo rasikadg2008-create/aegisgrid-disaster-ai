@@ -54,7 +54,7 @@ export function GeorefValidationPage({
     const gtCheck = validateCoordinates(gtLat, gtLng);
     const estCheck = validateCoordinates(estLat, estLng);
     if (!gtCheck.valid || !gtCheck.coordinates) {
-      setFormErr(`Ground truth invalid: ${gtCheck.error}`);
+      setFormErr(`Ground-truth coordinates invalid: ${gtCheck.error}`);
       return;
     }
     if (!estCheck.valid || !estCheck.coordinates) {
@@ -84,81 +84,87 @@ export function GeorefValidationPage({
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-100">
-            Georeferencing &amp; Positional Accuracy Validation
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            Georeferencing &amp; Positional Accuracy
           </h1>
-          <p className="mt-1 text-sm text-slate-400 max-w-2xl">
-            Inspect camera telemetry completeness and evaluate ground-control positional error in metres against the 10 m evaluation target.
+          <p className="mt-1 text-sm text-slate-600 max-w-2xl">
+            Check camera telemetry completeness and measure positional error in metres against ground-truth reference points.
           </p>
         </div>
 
         {incident && (
-          <select
-            aria-label="Select incident for georeferencing inspection"
-            value={incident.incidentId}
-            onChange={(e) => onSelectIncident(e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100"
-          >
-            {incidents.map((i) => (
-              <option key={i.incidentId} value={i.incidentId}>
-                {i.incidentName}
-              </option>
-            ))}
-          </select>
+          <div>
+            <label
+              htmlFor="georef-incident-select"
+              className="block text-xs font-semibold text-slate-700 mb-1"
+            >
+              Selected Incident
+            </label>
+            <select
+              id="georef-incident-select"
+              value={incident.incidentId}
+              onChange={(e) => onSelectIncident(e.target.value)}
+              className="min-h-[38px] rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-900"
+            >
+              {incidents.map((i) => (
+                <option key={i.incidentId} value={i.incidentId}>
+                  {i.incidentName}
+                </option>
+              ))}
+            </select>
+          </div>
         )}
       </div>
 
       {/* Camera Intrinsics & Telemetry Audit */}
       {incident && (
-        <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-5 space-y-4">
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <Crosshair
-                className={`h-5 w-5 shrink-0 mt-0.5 ${
-                  cameraCheck.canPerformAccurateGeoref
-                    ? 'text-emerald-400'
-                    : 'text-amber-400'
-                }`}
-                aria-hidden="true"
-              />
-              <div>
-                <h2 className="text-base font-semibold text-slate-100">
-                  Camera &amp; GNSS Georeferencing Audit
-                </h2>
-                <p className="text-xs text-slate-300 mt-1">{cameraCheck.note}</p>
-              </div>
+        <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+          <div className="flex items-start gap-3">
+            <Crosshair
+              className={`h-5 w-5 shrink-0 mt-0.5 ${
+                cameraCheck.canPerformAccurateGeoref
+                  ? 'text-emerald-700'
+                  : 'text-amber-700'
+              }`}
+              aria-hidden="true"
+            />
+            <div>
+              <h2 className="text-base font-semibold text-slate-900">
+                Camera &amp; Location Telemetry Check
+              </h2>
+              <p className="text-xs text-slate-700 mt-1">{cameraCheck.note}</p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 text-xs">
-            <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-4 space-y-1.5">
-              <p className="font-semibold text-slate-200">
-                Available Telemetry ({primaryMedia?.fileName ?? 'No media'})
+            <div className="rounded-md border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+              <p className="font-semibold text-slate-900">
+                Recorded Telemetry ({primaryMedia?.fileName ?? 'No media attached'})
               </p>
-              <p className="text-slate-400">
-                Dimensions:{' '}
-                <span className="font-mono text-slate-200">
+              <p className="text-slate-700">
+                Image Dimensions:{' '}
+                <span className="font-mono font-medium text-slate-900">
                   {primaryMedia?.width ?? '?'} × {primaryMedia?.height ?? '?'} px
                 </span>
               </p>
-              <p className="text-slate-400">
+              <p className="text-slate-700">
                 EXIF / UAV GNSS:{' '}
-                <span className="font-mono text-slate-200">
+                <span className="font-mono font-medium text-slate-900">
                   {primaryMedia?.exifGps
                     ? `${primaryMedia.exifGps.lat.toFixed(5)}, ${primaryMedia.exifGps.lng.toFixed(5)} (Alt: ${primaryMedia.exifGps.altitudeMeters ?? 'Unknown'} m)`
                     : 'Not present'}
                 </span>
               </p>
-              <p className="text-slate-400">
-                Camera Pose (Yaw/Pitch/Roll):{' '}
-                <span className="font-mono text-slate-200">
+              <p className="text-slate-700">
+                Camera Orientation (Yaw/Pitch/Roll):{' '}
+                <span className="font-mono font-medium text-slate-900">
                   {primaryMedia?.cameraPose ? 'Present' : 'Missing'}
                 </span>
               </p>
               {incident.regionContext && (
-                <p className="text-slate-400">
-                  Region Geofence:{' '}
-                  <span className="font-mono text-sky-300">
+                <p className="text-slate-700">
+                  Region Boundary:{' '}
+                  <span className="font-semibold text-blue-900">
                     {incident.regionContext.districtName
                       ? `${incident.regionContext.districtName}, `
                       : ''}
@@ -168,25 +174,25 @@ export function GeorefValidationPage({
               )}
               {incident.gnssAccuracyMeters !== undefined &&
                 incident.gnssAccuracyMeters !== null && (
-                  <p className="text-slate-400">
+                  <p className="text-slate-700">
                     Reported GNSS Accuracy:{' '}
-                    <span className="font-mono text-slate-200">
+                    <span className="font-mono font-medium text-slate-900">
                       ±{incident.gnssAccuracyMeters} m
                     </span>
                   </p>
                 )}
             </div>
 
-            <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-4 space-y-1.5">
-              <p className="font-semibold text-slate-200">
-                Missing Photogrammetric Requirements
+            <div className="rounded-md border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+              <p className="font-semibold text-slate-900">
+                Missing Georeferencing Requirements
               </p>
               {cameraCheck.missingRequirements.length === 0 ? (
-                <p className="text-emerald-300">
-                  All required camera pose and GNSS parameters are supplied.
+                <p className="text-emerald-800 font-medium">
+                  All required camera orientation and GNSS parameters are supplied.
                 </p>
               ) : (
-                <ul className="list-disc pl-4 space-y-1 text-amber-200">
+                <ul className="list-disc pl-4 space-y-1 text-amber-900">
                   {cameraCheck.missingRequirements.map((req) => (
                     <li key={req}>{req}</li>
                   ))}
@@ -202,58 +208,58 @@ export function GeorefValidationPage({
       )}
 
       {/* Positional Error Calculator (Evaluation Target: 10 m) */}
-      <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-5 space-y-5">
+      <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-xs space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <h2 className="text-base font-semibold text-slate-100">
-              Positional Error Evaluation Calculator
+            <h2 className="text-base font-semibold text-slate-900">
+              Positional Error Calculator
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Computes geodesic error in metres between ground-truth checkpoints and estimated pixel projections. Default points are labelled DEMO / SIMULATED DATA.
+            <p className="text-xs text-slate-600 mt-0.5">
+              Calculates geodesic error in metres between ground-truth checkpoints and estimated locations. Preloaded checkpoints are sample data — not live operational survey points.
             </p>
           </div>
-          <span className="text-xs font-mono text-sky-300">
-            Evaluation Target: ≤ 10.0 m mean error
+          <span className="text-xs font-mono font-semibold text-blue-900 whitespace-nowrap">
+            Target: ≤ 10.0 m mean error
           </span>
         </div>
 
         {/* Summary Metrics */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
-          <div className="rounded-lg border border-slate-800 bg-slate-950 p-3.5">
-            <p className="text-xs text-slate-400">Sample Points</p>
-            <p className="mt-1 text-2xl font-bold font-mono tabular-nums text-slate-100">
+          <div className="rounded-md border border-slate-200 bg-slate-50 p-3.5">
+            <p className="text-xs font-medium text-slate-600">Checkpoints</p>
+            <p className="mt-1 text-2xl font-bold font-mono tabular-nums text-slate-900">
               {evaluation.report.sampleCount}
             </p>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-slate-950 p-3.5">
-            <p className="text-xs text-slate-400">Mean Positional Error</p>
-            <p className="mt-1 text-2xl font-bold font-mono tabular-nums text-slate-100">
+          <div className="rounded-md border border-slate-200 bg-slate-50 p-3.5">
+            <p className="text-xs font-medium text-slate-600">Mean Error</p>
+            <p className="mt-1 text-2xl font-bold font-mono tabular-nums text-slate-900">
               {evaluation.report.meanErrorMeters !== null
                 ? `${evaluation.report.meanErrorMeters} m`
                 : 'N/A'}
             </p>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-slate-950 p-3.5">
-            <p className="text-xs text-slate-400">RMSE</p>
-            <p className="mt-1 text-2xl font-bold font-mono tabular-nums text-slate-100">
+          <div className="rounded-md border border-slate-200 bg-slate-50 p-3.5">
+            <p className="text-xs font-medium text-slate-600">RMSE</p>
+            <p className="mt-1 text-2xl font-bold font-mono tabular-nums text-slate-900">
               {evaluation.report.rmseMeters !== null
                 ? `${evaluation.report.rmseMeters} m`
                 : 'N/A'}
             </p>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-slate-950 p-3.5">
-            <p className="text-xs text-slate-400">10 m Target Status</p>
+          <div className="rounded-md border border-slate-200 bg-slate-50 p-3.5">
+            <p className="text-xs font-medium text-slate-600">10 m Target</p>
             <div className="mt-1.5 flex items-center gap-1.5 text-sm font-semibold">
               {evaluation.report.meetsTarget === null ? (
-                <span className="text-slate-400">No data</span>
+                <span className="text-slate-600">No data</span>
               ) : evaluation.report.meetsTarget ? (
-                <span className="inline-flex items-center gap-1.5 text-emerald-400">
-                  <CheckCircle2 className="h-4 w-4" />
+                <span className="inline-flex items-center gap-1.5 text-emerald-800">
+                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                   <span>Within Target</span>
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 text-red-400">
-                  <AlertTriangle className="h-4 w-4" />
+                <span className="inline-flex items-center gap-1.5 text-red-800">
+                  <AlertTriangle className="h-4 w-4" aria-hidden="true" />
                   <span>Exceeds 10 m</span>
                 </span>
               )}
@@ -261,31 +267,43 @@ export function GeorefValidationPage({
           </div>
         </div>
 
-        <p className="text-xs text-slate-300">{evaluation.report.summary}</p>
+        <p className="text-xs text-slate-700">{evaluation.report.summary}</p>
 
         {/* Checkpoint Table */}
-        <div className="overflow-x-auto rounded-lg border border-slate-800">
+        <div className="overflow-x-auto rounded-md border border-slate-200">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-800 bg-slate-950 text-slate-400">
+            <thead className="border-b border-slate-200 bg-slate-50 font-semibold text-slate-700">
               <tr>
-                <th className="px-3 py-2.5">Checkpoint Label</th>
-                <th className="px-3 py-2.5">Ground Truth (Lat, Lng)</th>
-                <th className="px-3 py-2.5">Estimated (Lat, Lng)</th>
-                <th className="px-3 py-2.5 text-right">Error (metres)</th>
-                <th className="px-3 py-2.5 text-right">Remove</th>
+                <th scope="col" className="px-3 py-2.5">
+                  Checkpoint Label
+                </th>
+                <th scope="col" className="px-3 py-2.5">
+                  Ground Truth (Lat, Lng)
+                </th>
+                <th scope="col" className="px-3 py-2.5">
+                  Estimated (Lat, Lng)
+                </th>
+                <th scope="col" className="px-3 py-2.5 text-right">
+                  Error (metres)
+                </th>
+                <th scope="col" className="px-3 py-2.5 text-right">
+                  Remove
+                </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800 bg-slate-950/40">
+            <tbody className="divide-y divide-slate-200 bg-white">
               {evaluation.points.map((pt) => (
                 <tr key={pt.id}>
-                  <td className="px-3 py-2.5 text-slate-200">{pt.label}</td>
-                  <td className="px-3 py-2.5 font-mono text-slate-300">
+                  <td className="px-3 py-2.5 font-medium text-slate-900">
+                    {pt.label}
+                  </td>
+                  <td className="px-3 py-2.5 font-mono text-slate-700">
                     {pt.groundTruthLat.toFixed(5)}, {pt.groundTruthLng.toFixed(5)}
                   </td>
-                  <td className="px-3 py-2.5 font-mono text-slate-300">
+                  <td className="px-3 py-2.5 font-mono text-slate-700">
                     {pt.estimatedLat.toFixed(5)}, {pt.estimatedLng.toFixed(5)}
                   </td>
-                  <td className="px-3 py-2.5 text-right font-mono text-sky-300 tabular-nums">
+                  <td className="px-3 py-2.5 text-right font-mono font-semibold text-blue-900 tabular-nums">
                     {pt.errorMeters} m
                   </td>
                   <td className="px-3 py-2.5 text-right">
@@ -295,9 +313,9 @@ export function GeorefValidationPage({
                         setSamples((prev) => prev.filter((s) => s.id !== pt.id))
                       }
                       aria-label={`Remove ${pt.label}`}
-                      className="text-slate-400 hover:text-red-400 p-1"
+                      className="min-h-[34px] min-w-[34px] inline-flex items-center justify-center rounded border border-slate-300 bg-white text-slate-600 hover:border-red-300 hover:bg-red-50 hover:text-red-700"
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
+                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </td>
                 </tr>
@@ -309,12 +327,17 @@ export function GeorefValidationPage({
         {/* Add Validation Point Form */}
         <form
           onSubmit={handleAddCheckpoint}
-          className="rounded-lg border border-slate-800 bg-slate-950/60 p-4 space-y-3"
+          className="rounded-md border border-slate-200 bg-slate-50 p-4 space-y-3"
+          noValidate
         >
-          <p className="text-xs font-semibold text-slate-200">
+          <p className="text-xs font-semibold text-slate-900">
             Add Ground-Truth Validation Checkpoint
           </p>
-          {formErr && <p className="text-xs text-red-400">{formErr}</p>}
+          {formErr && (
+            <p role="alert" className="text-xs font-medium text-red-800">
+              {formErr}
+            </p>
+          )}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-5 text-xs">
             <input
               type="text"
@@ -322,46 +345,46 @@ export function GeorefValidationPage({
               onChange={(e) => setLabel(e.target.value)}
               placeholder="Checkpoint label"
               aria-label="Checkpoint label"
-              className="rounded border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-slate-100"
+              className="min-h-[38px] rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-slate-900"
             />
             <input
               type="text"
               value={gtLat}
               onChange={(e) => setGtLat(e.target.value)}
-              placeholder="GT Latitude"
+              placeholder="Ground-truth Lat"
               aria-label="Ground truth latitude"
-              className="rounded border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-slate-100"
+              className="min-h-[38px] rounded-md border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-slate-900"
             />
             <input
               type="text"
               value={gtLng}
               onChange={(e) => setGtLng(e.target.value)}
-              placeholder="GT Longitude"
+              placeholder="Ground-truth Lng"
               aria-label="Ground truth longitude"
-              className="rounded border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-slate-100"
+              className="min-h-[38px] rounded-md border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-slate-900"
             />
             <input
               type="text"
               value={estLat}
               onChange={(e) => setEstLat(e.target.value)}
-              placeholder="Est Latitude"
+              placeholder="Estimated Lat"
               aria-label="Estimated latitude"
-              className="rounded border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-slate-100"
+              className="min-h-[38px] rounded-md border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-slate-900"
             />
             <div className="flex gap-2">
               <input
                 type="text"
                 value={estLng}
                 onChange={(e) => setEstLng(e.target.value)}
-                placeholder="Est Longitude"
+                placeholder="Estimated Lng"
                 aria-label="Estimated longitude"
-                className="flex-1 min-w-0 rounded border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-slate-100"
+                className="min-h-[38px] flex-1 min-w-0 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-slate-900"
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1 rounded bg-sky-600 px-3 py-1.5 font-medium text-white hover:bg-sky-500 shrink-0"
+                className="min-h-[38px] inline-flex items-center gap-1 rounded-md bg-[#0F2744] px-3.5 py-1.5 font-semibold text-white hover:bg-[#173963] shrink-0"
               >
-                <Plus className="h-3.5 w-3.5" />
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Add</span>
               </button>
             </div>

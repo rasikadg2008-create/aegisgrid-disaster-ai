@@ -99,7 +99,6 @@ export default function App() {
     try {
       localStorage.setItem(INCIDENTS_STORAGE_KEY, JSON.stringify(incidents));
     } catch {
-      // If base64 media exceeds localStorage quota, persist lightweight metadata without large data URIs
       try {
         const compact = incidents.map((inc) => ({
           ...inc,
@@ -126,6 +125,14 @@ export default function App() {
   const handleIncidentCreated = (newIncident: Incident) => {
     setIncidents((prev) => [newIncident, ...prev]);
     setSelectedIncidentId(newIncident.incidentId);
+  };
+
+  const handleUpdateIncident = (updatedIncident: Incident) => {
+    setIncidents((prev) =>
+      prev.map((inc) =>
+        inc.incidentId === updatedIncident.incidentId ? updatedIncident : inc
+      )
+    );
   };
 
   const handleDeleteIncident = (incidentId: string) => {
@@ -199,6 +206,7 @@ export default function App() {
           <CommandCenterPage
             incidents={incidents}
             resources={resources}
+            activeRegionId={activeRegionId}
             selectedIncidentId={selectedIncidentId}
             onSelectIncident={setSelectedIncidentId}
             onNavigate={setActivePage}
@@ -214,6 +222,7 @@ export default function App() {
             geminiConfigured={geminiConfigured}
             resources={resources}
             onIncidentCreated={handleIncidentCreated}
+            onUpdateIncident={handleUpdateIncident}
             onNavigate={setActivePage}
           />
         )}
@@ -221,9 +230,9 @@ export default function App() {
         {activePage === 'map' && (
           <Suspense
             fallback={
-              <div className="flex items-center justify-center gap-2 py-20 text-sm text-slate-400">
-                <Loader2 className="h-5 w-5 animate-spin text-sky-400" />
-                <span>Loading interactive GIS map...</span>
+              <div className="flex items-center justify-center gap-2 py-20 text-sm text-slate-700">
+                <Loader2 className="h-5 w-5 animate-spin text-blue-700" aria-hidden="true" />
+                <span>Loading Tamil Nadu incident map...</span>
               </div>
             }
           >
@@ -285,8 +294,8 @@ export default function App() {
 
       <ConfirmModal
         open={confirmClearOpen}
-        title="Delete Local Data & Restore Demo Fixtures?"
-        message="This will remove all user-created incidents, uploaded analysis results, and custom resource edits from browser storage, restoring the initial demo scenarios."
+        title="Delete Local Data & Restore Sample Records?"
+        message="This will remove all user-created incidents, uploaded assessment results, and custom resource edits from browser storage, restoring the initial sample records."
         confirmLabel="Delete & Reset"
         danger
         onConfirm={handleClearAllData}

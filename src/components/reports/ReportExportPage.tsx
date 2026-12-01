@@ -27,8 +27,8 @@ export function ReportExportPage({
 
   if (!incident) {
     return (
-      <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-8 text-center text-sm text-slate-400">
-        No incidents available for export.
+      <div className="rounded-lg border border-slate-200 bg-white p-8 text-center text-sm text-slate-700">
+        No incidents available to export.
       </div>
     );
   }
@@ -61,11 +61,11 @@ export function ReportExportPage({
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between no-print">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-100">
-            Incident Report &amp; Data Exports
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            Assessment Report &amp; Exports
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
-            Generate structured CSV, GeoJSON, JSON, or printable assessment dossiers. Unknown coordinates remain empty rather than fabricated.
+          <p className="mt-1 text-sm text-slate-600">
+            Export CSV, GeoJSON, JSON, or print a formatted assessment report. Missing coordinates are left blank rather than fabricated.
           </p>
         </div>
 
@@ -74,7 +74,7 @@ export function ReportExportPage({
             aria-label="Select incident for report"
             value={incident.incidentId}
             onChange={(e) => onSelectIncident(e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100"
+            className="min-h-[38px] rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-900"
           >
             {incidents.map((i) => (
               <option key={i.incidentId} value={i.incidentId}>
@@ -86,54 +86,57 @@ export function ReportExportPage({
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-slate-100 hover:bg-slate-700"
+            className="min-h-[38px] inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100"
           >
-            <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-400" />
+            <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
             <span>Export CSV</span>
           </button>
           <button
             type="button"
             onClick={handleExportGeoJson}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-slate-100 hover:bg-slate-700"
+            className="min-h-[38px] inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100"
           >
-            <Download className="h-3.5 w-3.5 text-sky-400" />
+            <Download className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
             <span>Export GeoJSON</span>
           </button>
           <button
             type="button"
             onClick={handleExportJson}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-slate-100 hover:bg-slate-700"
+            className="min-h-[38px] inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100"
           >
-            <FileJson className="h-3.5 w-3.5 text-amber-400" />
+            <FileJson className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
             <span>Export JSON</span>
           </button>
           <button
             type="button"
             onClick={triggerPrintableReport}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-sky-500"
+            className="min-h-[38px] inline-flex items-center gap-1.5 rounded-md bg-[#0F2744] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#173963]"
           >
-            <Printer className="h-3.5 w-3.5" />
+            <Printer className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Print Report</span>
           </button>
         </div>
       </div>
 
-      {/* Printable Dossier */}
-      <article className="print-only-panel rounded-xl border border-slate-800 bg-slate-900/70 p-6 space-y-6">
-        <header className="border-b border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+      {/* Printable Operational Dossier */}
+      <article className="print-only-panel rounded-lg border border-slate-300 bg-white p-6 shadow-xs space-y-6">
+        <header className="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
           <div>
-            <p className="text-xs font-mono text-slate-400">
+            <p className="text-xs font-mono font-medium text-slate-600">
               {incident.incidentId} ·{' '}
               {incident.dataMode === 'demo_simulated'
-                ? 'DEMO / SIMULATED DATA'
-                : 'Live AI Assessment'}
+                ? 'Sample data — not live operational information'
+                : 'Gemini Assessment'}
             </p>
-            <h2 className="text-xl font-bold text-slate-100 mt-1">
+            <h2 className="text-xl font-bold text-slate-900 mt-1">
               {incident.incidentName}
             </h2>
-            <p className="text-xs text-slate-400 mt-1">
-              Disaster Type: <span className="capitalize">{incident.disasterType}</span> ·
-              Analysed:{' '}
+            <p className="text-xs text-slate-600 mt-1">
+              Disaster Type:{' '}
+              <span className="capitalize font-medium text-slate-800">
+                {incident.disasterType}
+              </span>{' '}
+              · Completed:{' '}
               {incident.analyzedAt
                 ? new Date(incident.analyzedAt).toLocaleString()
                 : 'Pending'}
@@ -154,12 +157,12 @@ export function ReportExportPage({
 
         <section className="grid grid-cols-1 gap-4 md:grid-cols-2 text-xs">
           <div className="space-y-1.5">
-            <h3 className="font-semibold text-slate-300">Incident Summary</h3>
-            <p className="text-slate-300 leading-relaxed">
+            <h3 className="font-semibold text-slate-900">Incident Summary</h3>
+            <p className="text-slate-700 leading-relaxed">
               {incident.description}
             </p>
-            <p className="text-slate-400">
-              Input Sources:{' '}
+            <p className="text-slate-600">
+              Uploaded Files:{' '}
               {incident.media
                 .map((m) => `${m.fileName} (${m.sourceType})`)
                 .join(', ') || 'None'}
@@ -167,61 +170,76 @@ export function ReportExportPage({
           </div>
 
           <div className="space-y-1.5">
-            <h3 className="font-semibold text-slate-300">
-              Geographic Provenance
+            <h3 className="font-semibold text-slate-900">
+              Location &amp; Certainty
             </h3>
-            <p className="text-slate-300">Location: {incident.location}</p>
-            <p className="font-mono text-slate-300">
+            <p className="text-slate-800">
+              Location: {incident.location}
+              {incident.regionContext?.districtName
+                ? ` (${incident.regionContext.districtName}, ${incident.regionContext.regionName})`
+                : ''}
+            </p>
+            <p className="font-mono text-slate-800">
               Coordinates:{' '}
               {incident.coordinates
                 ? `${incident.coordinates.lat.toFixed(5)}, ${incident.coordinates.lng.toFixed(5)}`
                 : 'Unknown / Not supplied'}
             </p>
-            <p className="text-amber-300">
+            <p className="text-amber-900 font-medium">
               {GEOLOCATION_LABELS[incident.geolocationStatus]}
             </p>
           </div>
         </section>
 
-        {/* Detections Table */}
+        {/* Assessment Findings Table */}
         <section className="space-y-2">
-          <h3 className="text-sm font-semibold text-slate-200">
-            Visual Detections ({incident.detections.length}) —{' '}
-            <span className="font-normal text-xs text-slate-400">
+          <h3 className="text-sm font-semibold text-slate-900">
+            Visual Assessment Findings ({incident.detections.length}) —{' '}
+            <span className="font-normal text-xs text-slate-600">
               {incident.visionModelLabel}
             </span>
           </h3>
-          <div className="overflow-x-auto rounded-lg border border-slate-800">
+          <div className="overflow-x-auto rounded-md border border-slate-200">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-800 bg-slate-950 text-slate-400">
+              <thead className="border-b border-slate-200 bg-slate-50 font-semibold text-slate-700">
                 <tr>
-                  <th className="px-3 py-2">Object Class</th>
-                  <th className="px-3 py-2">Bounding Box</th>
-                  <th className="px-3 py-2 text-right">Confidence</th>
-                  <th className="px-3 py-2">Lat / Lng</th>
-                  <th className="px-3 py-2">Geolocation Status</th>
+                  <th scope="col" className="px-3 py-2">
+                    Observed Feature
+                  </th>
+                  <th scope="col" className="px-3 py-2">
+                    Image Region
+                  </th>
+                  <th scope="col" className="px-3 py-2 text-right">
+                    Confidence
+                  </th>
+                  <th scope="col" className="px-3 py-2">
+                    Lat / Lng
+                  </th>
+                  <th scope="col" className="px-3 py-2">
+                    Location Status
+                  </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800">
+              <tbody className="divide-y divide-slate-200">
                 {incident.detections.map((d) => (
                   <tr key={d.detectionId}>
-                    <td className="px-3 py-2 text-slate-200 font-medium">
+                    <td className="px-3 py-2 text-slate-900 font-medium">
                       {d.objectClass}
                     </td>
-                    <td className="px-3 py-2 font-mono text-slate-400">
+                    <td className="px-3 py-2 font-mono text-slate-600">
                       {d.boundingBox
                         ? `[${d.boundingBox.xMin},${d.boundingBox.yMin},${d.boundingBox.xMax},${d.boundingBox.yMax}]`
                         : '—'}
                     </td>
-                    <td className="px-3 py-2 text-right font-mono tabular-nums text-sky-300">
+                    <td className="px-3 py-2 text-right font-mono tabular-nums font-semibold text-blue-900">
                       {Math.round(d.confidence * 100)}%
                     </td>
-                    <td className="px-3 py-2 font-mono text-slate-400">
+                    <td className="px-3 py-2 font-mono text-slate-600">
                       {d.coordinates
                         ? `${d.coordinates.lat}, ${d.coordinates.lng}`
                         : '(empty)'}
                     </td>
-                    <td className="px-3 py-2 text-slate-300">
+                    <td className="px-3 py-2 text-slate-700">
                       {d.geolocationLabel}
                     </td>
                   </tr>
@@ -231,34 +249,42 @@ export function ReportExportPage({
           </div>
         </section>
 
-        {/* Resource Recommendations & Human Review */}
+        {/* Suggested Response Actions & Officer Review */}
         <section className="space-y-2">
-          <h3 className="text-sm font-semibold text-slate-200">
-            Response Recommendations &amp; Human Review Status
+          <h3 className="text-sm font-semibold text-slate-900">
+            Response Recommendations &amp; Officer Review Status
           </h3>
-          <div className="overflow-x-auto rounded-lg border border-slate-800">
+          <div className="overflow-x-auto rounded-md border border-slate-200">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-800 bg-slate-950 text-slate-400">
+              <thead className="border-b border-slate-200 bg-slate-50 font-semibold text-slate-700">
                 <tr>
-                  <th className="px-3 py-2">Resource</th>
-                  <th className="px-3 py-2">Action &amp; Destination</th>
-                  <th className="px-3 py-2 text-right">Confidence</th>
-                  <th className="px-3 py-2">Human Review</th>
+                  <th scope="col" className="px-3 py-2">
+                    Resource
+                  </th>
+                  <th scope="col" className="px-3 py-2">
+                    Suggested Action &amp; Destination
+                  </th>
+                  <th scope="col" className="px-3 py-2 text-right">
+                    Confidence
+                  </th>
+                  <th scope="col" className="px-3 py-2">
+                    Officer Review
+                  </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800">
+              <tbody className="divide-y divide-slate-200">
                 {incident.resourceRecommendations.map((r) => (
                   <tr key={r.recommendationId}>
-                    <td className="px-3 py-2 text-slate-200 font-medium">
+                    <td className="px-3 py-2 text-slate-900 font-medium">
                       {r.resourceType} ({r.quantitySuggestion} {r.unit})
                     </td>
-                    <td className="px-3 py-2 text-slate-300">
+                    <td className="px-3 py-2 text-slate-700">
                       {r.recommendedAction} · {r.destination}
                     </td>
-                    <td className="px-3 py-2 text-right font-mono tabular-nums text-sky-300">
+                    <td className="px-3 py-2 text-right font-mono tabular-nums font-semibold text-blue-900">
                       {Math.round(r.confidence * 100)}%
                     </td>
-                    <td className="px-3 py-2 capitalize text-amber-300">
+                    <td className="px-3 py-2 capitalize font-semibold text-slate-800">
                       {r.humanReviewStatus.replace('_', ' ')}
                     </td>
                   </tr>
@@ -269,15 +295,15 @@ export function ReportExportPage({
         </section>
 
         {/* Confidence & Limitations */}
-        <section className="space-y-1.5 border-t border-slate-800 pt-4 text-xs">
-          <h3 className="font-semibold text-slate-300">
-            Confidence, Uncertainty &amp; Operational Limitations
+        <section className="space-y-1.5 border-t border-slate-200 pt-4 text-xs">
+          <h3 className="font-semibold text-slate-900">
+            Uncertainty &amp; Operational Limitations
           </h3>
-          <p className="text-slate-300">
+          <p className="text-slate-800">
             Priority Uncertainty:{' '}
             {incident.priorityAssessment?.uncertainty ?? 'Not calculated'}
           </p>
-          <ul className="list-disc pl-4 space-y-1 text-slate-400">
+          <ul className="list-disc pl-4 space-y-1 text-slate-700">
             {incident.limitations.map((lim, i) => (
               <li key={i}>{lim}</li>
             ))}

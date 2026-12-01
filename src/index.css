@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
@@ -11,6 +10,12 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -26,53 +31,67 @@
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+  }
 }
 
-/* Custom scrollbar for dark command surface */
+/* Clean light scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #cbd5e1;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #94a3b8;
 }
 
-/* Leaflet dark theme overrides for controls & popups */
+/* Light operational Leaflet styling for OSM basemap, popups, tooltips */
 .leaflet-container {
-  background: #0b1120;
+  background: #e2e8f0;
   font-family: var(--font-sans);
 }
 
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background: #0f172a;
-  color: #f1f5f9;
-  border: 1px solid #334155;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.18);
 }
 
 .leaflet-popup-close-button {
-  color: #94a3b8 !important;
+  color: #475569 !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #0f172a !important;
 }
 
 .leaflet-control-attribution {
-  background: rgba(15, 23, 42, 0.85) !important;
-  color: #94a3b8 !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #334155 !important;
   font-size: 11px !important;
 }
 
 .leaflet-control-attribution a {
-  color: #38bdf8 !important;
+  color: #1d4ed8 !important;
 }
 
 .aegis-div-icon {
@@ -81,18 +100,18 @@
 }
 
 .leaflet-tooltip.aegis-district-tooltip {
-  background: rgba(15, 23, 42, 0.92);
-  color: #e2e8f0;
-  border: 1px solid #334155;
-  border-radius: 6px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   padding: 3px 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
 }
 
 .leaflet-tooltip.aegis-district-tooltip::before {
-  border-top-color: #334155;
+  border-top-color: #cbd5e1;
 }
 
 /* Reduced motion preference compliance */

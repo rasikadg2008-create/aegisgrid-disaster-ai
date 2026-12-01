@@ -63,13 +63,13 @@ function MapViewportController({
 function getSeverityHex(sev?: string): string {
   switch (sev) {
     case 'critical':
-      return '#ef4444';
+      return '#b91c1c';
     case 'high':
-      return '#f59e0b';
+      return '#c2410c';
     case 'moderate':
-      return '#38bdf8';
+      return '#b45309';
     default:
-      return '#10b981';
+      return '#0f766e';
   }
 }
 
@@ -78,7 +78,9 @@ function createSymbolIcon(
   color: string,
   selected = false
 ): L.DivIcon {
-  const ring = selected ? 'stroke="#38bdf8" stroke-width="3"' : 'stroke="#ffffff" stroke-width="1.6"';
+  const ring = selected
+    ? 'stroke="#1d4ed8" stroke-width="3"'
+    : 'stroke="#ffffff" stroke-width="1.8"';
   let svg = '';
   const size = selected ? 32 : 26;
 
@@ -90,29 +92,29 @@ function createSymbolIcon(
     </svg>`;
   } else if (kind === 'hospital') {
     svg = `<svg width="${size}" height="${size}" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
-      <rect x="3" y="3" width="22" height="22" rx="5" fill="#10b981" stroke="#ffffff" stroke-width="1.6"/>
+      <rect x="3" y="3" width="22" height="22" rx="5" fill="#047857" stroke="#ffffff" stroke-width="1.6"/>
       <rect x="12" y="7" width="4" height="14" rx="1" fill="#ffffff"/>
       <rect x="7" y="12" width="14" height="4" rx="1" fill="#ffffff"/>
     </svg>`;
   } else if (kind === 'shelter') {
     svg = `<svg width="${size}" height="${size}" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
-      <path d="M14 3L25 11V24H3V11L14 3Z" fill="#6366f1" stroke="#ffffff" stroke-width="1.6"/>
+      <path d="M14 3L25 11V24H3V11L14 3Z" fill="#3730a3" stroke="#ffffff" stroke-width="1.6"/>
       <rect x="11" y="15" width="6" height="9" fill="#ffffff" opacity="0.9"/>
     </svg>`;
   } else if (kind === 'fire') {
     svg = `<svg width="${size}" height="${size}" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="14,3 25,24 3,24" fill="#f97316" stroke="#ffffff" stroke-width="1.6"/>
+      <polygon points="14,3 25,24 3,24" fill="#c2410c" stroke="#ffffff" stroke-width="1.6"/>
       <circle cx="14" cy="18" r="2.2" fill="#ffffff"/>
     </svg>`;
   } else if (kind === 'resource') {
     svg = `<svg width="${size}" height="${size}" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="14" cy="14" r="9" fill="#0ea5e9" stroke="#0f172a" stroke-width="2"/>
+      <circle cx="14" cy="14" r="9" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.8"/>
       <rect x="10" y="10" width="8" height="8" rx="1.5" fill="#ffffff"/>
     </svg>`;
   } else {
     svg = `<svg width="28" height="28" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="14" cy="14" r="10" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2"/>
-      <circle cx="14" cy="14" r="5" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+      <circle cx="14" cy="14" r="10" fill="rgba(29,78,216,0.22)" stroke="#1d4ed8" stroke-width="2"/>
+      <circle cx="14" cy="14" r="5" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/>
     </svg>`;
   }
 
@@ -205,7 +207,6 @@ export function DisasterMapPage({
     (i) => i.coordinates === null
   );
 
-  // Sync map focus when user selects a different incident
   useEffect(() => {
     if (selectedIncident?.coordinates) {
       setViewportCenter(selectedIncident.coordinates);
@@ -263,43 +264,43 @@ export function DisasterMapPage({
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-100">
-            {operationalRegion.shortName} Disaster GIS Map
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            {operationalRegion.shortName} Incident Map
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
-            OpenStreetMap + GeoJSON + Turf.js spatial view of {operationalRegion.name}, district boundaries, incidents, risk envelopes, facilities, and GNSS fixes.
+          <p className="mt-1 text-sm text-slate-600">
+            Interactive OpenStreetMap view of {operationalRegion.name}, district boundaries, assessed incidents, reference facilities, and device GNSS location.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={handleResetToRegionView}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-800"
+            className="min-h-[38px] inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100"
           >
-            <Compass className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
-            <span>View All {operationalRegion.shortName}</span>
+            <Compass className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
+            <span>Reset View ({operationalRegion.shortName})</span>
           </button>
 
           <button
             type="button"
             onClick={handleLocateDevice}
             disabled={gnssLoading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-300 hover:bg-sky-500/20 disabled:opacity-50"
+            className="min-h-[38px] inline-flex items-center gap-1.5 rounded-md border border-blue-700 bg-white px-3 py-1.5 text-xs font-semibold text-blue-800 hover:bg-blue-50 disabled:opacity-50"
           >
             {gnssLoading ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
             ) : (
               <LocateFixed className="h-3.5 w-3.5" aria-hidden="true" />
             )}
-            <span>Locate Me (GNSS)</span>
+            <span>Locate Device (GNSS)</span>
           </button>
 
           <select
             aria-label="Filter by Tamil Nadu district"
             value={districtFilter}
             onChange={(e) => setDistrictFilter(e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-100"
+            className="min-h-[38px] rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-900"
           >
             <option value="all">All Districts ({districtNames.length})</option>
             {districtNames.map((dist) => (
@@ -310,12 +311,12 @@ export function DisasterMapPage({
           </select>
 
           <select
-            aria-label="Filter by severity"
+            aria-label="Filter by priority"
             value={severityFilter}
             onChange={(e) => setSeverityFilter(e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-100"
+            className="min-h-[38px] rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-900"
           >
-            <option value="all">All Severities</option>
+            <option value="all">All Priorities</option>
             <option value="critical">Critical</option>
             <option value="high">High</option>
             <option value="moderate">Moderate</option>
@@ -323,12 +324,12 @@ export function DisasterMapPage({
           </select>
 
           <select
-            aria-label="Filter by detected feature"
+            aria-label="Filter by visual finding"
             value={objectTypeFilter}
             onChange={(e) => setObjectTypeFilter(e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-100 max-w-[200px]"
+            className="min-h-[38px] rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 max-w-[200px]"
           >
-            <option value="all">All Detected Features</option>
+            <option value="all">All Findings</option>
             {objectClasses.map((oc) => (
               <option key={oc} value={oc}>
                 {oc}
@@ -342,29 +343,29 @@ export function DisasterMapPage({
       {gnssResult && (
         <div
           role={gnssResult.fix ? 'status' : 'alert'}
-          className={`rounded-xl border px-4 py-3 text-xs flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between ${
+          className={`rounded-lg border px-4 py-3 text-xs flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between ${
             gnssResult.fix
               ? gnssGeofence?.allowed
-                ? 'border-sky-500/40 bg-sky-500/10 text-sky-100'
-                : 'border-amber-500/40 bg-amber-500/10 text-amber-100'
-              : 'border-red-500/40 bg-red-500/10 text-red-200'
+                ? 'border-blue-300 bg-blue-50 text-blue-950'
+                : 'border-amber-300 bg-amber-50 text-amber-950'
+              : 'border-red-300 bg-red-50 text-red-950'
           }`}
         >
           {gnssResult.fix ? (
             <>
               <div className="space-y-0.5">
                 <p className="font-semibold">
-                  Device GNSS Fix: {gnssResult.fix.coordinates.lat.toFixed(6)},{' '}
+                  Device Location: {gnssResult.fix.coordinates.lat.toFixed(6)},{' '}
                   {gnssResult.fix.coordinates.lng.toFixed(6)} · Accuracy: ±
                   {gnssResult.fix.accuracyMeters ?? '?'} m (
                   {gnssResult.fix.accuracyQuality})
                 </p>
-                <p className="text-slate-300">
+                <p className="text-slate-700">
                   {gnssGeofence?.message} · {gnssResult.disclosure}
                 </p>
               </div>
               {gnssResult.accuracyWarning && (
-                <span className="text-amber-300 font-medium shrink-0">
+                <span className="text-amber-900 font-semibold shrink-0">
                   Low accuracy warning
                 </span>
               )}
@@ -379,9 +380,9 @@ export function DisasterMapPage({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="lg:col-span-8 space-y-4">
           {/* Layer Toggles */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-3 flex flex-wrap items-center gap-3 text-xs">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-300">
-              <Layers className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+          <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-xs flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
+              <Layers className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
               <span>Map Layers:</span>
             </span>
             {(
@@ -400,7 +401,7 @@ export function DisasterMapPage({
             ).map(([key, label]) => (
               <label
                 key={key}
-                className="inline-flex items-center gap-1.5 cursor-pointer text-slate-300"
+                className="inline-flex items-center gap-1.5 cursor-pointer text-slate-800 font-medium"
               >
                 <input
                   type="checkbox"
@@ -408,7 +409,7 @@ export function DisasterMapPage({
                   onChange={(e) =>
                     setLayers((prev) => ({ ...prev, [key]: e.target.checked }))
                   }
-                  className="h-3.5 w-3.5 rounded border-slate-600 bg-slate-950 text-sky-500"
+                  className="h-4 w-4 rounded border-slate-400 text-blue-700"
                 />
                 <span>{label}</span>
               </label>
@@ -416,7 +417,7 @@ export function DisasterMapPage({
           </div>
 
           {/* Leaflet Map */}
-          <div className="rounded-xl border border-slate-800 overflow-hidden bg-slate-950 h-[540px] relative z-10">
+          <div className="rounded-lg border border-slate-300 overflow-hidden bg-slate-100 h-[540px] relative z-10 shadow-xs">
             <MapContainer
               center={[
                 operationalRegion.defaultCenter.lat,
@@ -448,10 +449,10 @@ export function DisasterMapPage({
                     const isHighlighted =
                       districtFilter !== 'all' && name === districtFilter;
                     return {
-                      color: isHighlighted ? '#38bdf8' : '#64748b',
-                      weight: isHighlighted ? 2.2 : 1,
-                      fillColor: isHighlighted ? '#0284c7' : '#334155',
-                      fillOpacity: isHighlighted ? 0.16 : 0.04,
+                      color: isHighlighted ? '#1d4ed8' : '#475569',
+                      weight: isHighlighted ? 2.4 : 1,
+                      fillColor: isHighlighted ? '#2563eb' : '#64748b',
+                      fillOpacity: isHighlighted ? 0.14 : 0.03,
                     };
                   }}
                   onEachFeature={(feature, layer) => {
@@ -473,7 +474,7 @@ export function DisasterMapPage({
                 <LeafletGeoJSON
                   data={operationalRegion.boundaryGeoJson as unknown as GeoJsonObject}
                   style={{
-                    color: '#38bdf8',
+                    color: '#0F2744',
                     weight: 2.5,
                     dashArray: '6 4',
                     fillOpacity: 0,
@@ -481,7 +482,7 @@ export function DisasterMapPage({
                 />
               )}
 
-              {/* Risk Zones */}
+              {/* Affected Zones */}
               {layers.riskZones &&
                 geolocatedIncidents.flatMap((inc) =>
                   inc.riskZones.map((zone) => (
@@ -491,20 +492,20 @@ export function DisasterMapPage({
                       pathOptions={{
                         color: getSeverityHex(zone.severity),
                         fillColor: getSeverityHex(zone.severity),
-                        fillOpacity: 0.2,
+                        fillOpacity: 0.18,
                         weight: 2,
                         dashArray: zone.isSimulated ? '5 4' : undefined,
                       }}
                     >
                       <Popup>
                         <div className="text-xs space-y-1">
-                          <p className="font-semibold">{zone.name}</p>
+                          <p className="font-semibold text-slate-900">{zone.name}</p>
                           <p>Area: {zone.areaSqKm} sq km</p>
                           <p>{zone.rationale}</p>
-                          <p className="font-medium text-amber-300">
+                          <p className="font-semibold text-amber-800">
                             {zone.isSimulated
-                              ? 'SIMULATED / APPROXIMATE ENVELOPE'
-                              : 'OBSERVED AFFECTED AREA'}
+                              ? 'Sample data — approximate boundary'
+                              : 'Observed affected area'}
                           </p>
                         </div>
                       </Popup>
@@ -522,8 +523,8 @@ export function DisasterMapPage({
                       pathOptions={{
                         color:
                           road.status === 'reported_disrupted'
-                            ? '#ef4444'
-                            : '#22c55e',
+                            ? '#b91c1c'
+                            : '#15803d',
                         weight: 4,
                         dashArray:
                           road.status === 'reported_disrupted' || road.isSimulated
@@ -533,12 +534,12 @@ export function DisasterMapPage({
                     >
                       <Popup>
                         <div className="text-xs space-y-1">
-                          <p className="font-semibold">{road.name}</p>
+                          <p className="font-semibold text-slate-900">{road.name}</p>
                           <p>Status: {road.status}</p>
                           <p>{road.note}</p>
                           {road.isSimulated && (
-                            <p className="text-amber-300 font-medium">
-                              DEMO / SIMULATED ROAD OVERLAY
+                            <p className="text-amber-800 font-semibold">
+                              Sample data — road status placeholder
                             </p>
                           )}
                         </div>
@@ -552,7 +553,7 @@ export function DisasterMapPage({
                 <Polyline
                   positions={activeRoute.geometry}
                   pathOptions={{
-                    color: '#38bdf8',
+                    color: '#1d4ed8',
                     weight: 4,
                     dashArray: activeRoute.isFallbackStraightLine
                       ? '8 6'
@@ -561,7 +562,7 @@ export function DisasterMapPage({
                 >
                   <Popup>
                     <div className="text-xs space-y-1">
-                      <p className="font-semibold">{activeRoute.provider}</p>
+                      <p className="font-semibold text-slate-900">{activeRoute.provider}</p>
                       <p>Distance: {activeRoute.distanceKm} km</p>
                       <p>{activeRoute.note}</p>
                     </div>
@@ -569,7 +570,7 @@ export function DisasterMapPage({
                 </Polyline>
               )}
 
-              {/* Facilities with distinct symbols */}
+              {/* Facilities */}
               {geolocatedIncidents.flatMap((inc) =>
                 inc.nearbyFacilities
                   .filter((f) => {
@@ -588,23 +589,23 @@ export function DisasterMapPage({
                       <Marker
                         key={`${inc.incidentId}-${fac.id}`}
                         position={[fac.coordinates.lat, fac.coordinates.lng]}
-                        icon={createSymbolIcon(iconKind, '#10b981')}
+                        icon={createSymbolIcon(iconKind, '#047857')}
                       >
                         <Popup>
                           <div className="text-xs space-y-1">
-                            <p className="font-semibold">{fac.name}</p>
+                            <p className="font-semibold text-slate-900">{fac.name}</p>
                             <p className="capitalize">Type: {fac.type.replace('_', ' ')}</p>
                             {fac.distanceKm !== undefined && (
                               <p>Distance: {fac.distanceKm} km</p>
                             )}
                             <p
-                              className={`font-medium ${
-                                fac.isSimulated ? 'text-amber-300' : 'text-emerald-300'
+                              className={`font-semibold ${
+                                fac.isSimulated ? 'text-amber-800' : 'text-emerald-800'
                               }`}
                             >
                               {fac.isSimulated
-                                ? 'SIMULATED / DEMO REFERENCE MARKER'
-                                : 'VERIFIED FACILITY RECORD'}
+                                ? 'Sample data — reference marker'
+                                : 'Verified facility record'}
                             </p>
                           </div>
                         </Popup>
@@ -621,23 +622,23 @@ export function DisasterMapPage({
                     <Marker
                       key={res.resourceId}
                       position={[res.coordinates!.lat, res.coordinates!.lng]}
-                      icon={createSymbolIcon('resource', '#0ea5e9')}
+                      icon={createSymbolIcon('resource', '#1d4ed8')}
                     >
                       <Popup>
                         <div className="text-xs space-y-1">
-                          <p className="font-semibold">{res.name}</p>
+                          <p className="font-semibold text-slate-900">{res.name}</p>
                           <p>
                             {res.quantityAvailable}/{res.quantityTotal} {res.unit}
                           </p>
                           <p>{res.locationName}</p>
                           <p
-                            className={`font-medium ${
-                              res.isSimulated ? 'text-amber-300' : 'text-emerald-300'
+                            className={`font-semibold ${
+                              res.isSimulated ? 'text-amber-800' : 'text-emerald-800'
                             }`}
                           >
                             {res.isSimulated
-                              ? 'DEMO / SIMULATED RESOURCE'
-                              : 'LIVE RESOURCE RECORD'}
+                              ? 'Sample data — not live inventory'
+                              : 'User-entered resource'}
                           </p>
                         </div>
                       </Popup>
@@ -655,9 +656,9 @@ export function DisasterMapPage({
                       ]}
                       radius={gnssResult.fix.accuracyMeters}
                       pathOptions={{
-                        color: '#38bdf8',
-                        fillColor: '#38bdf8',
-                        fillOpacity: 0.12,
+                        color: '#1d4ed8',
+                        fillColor: '#1d4ed8',
+                        fillOpacity: 0.14,
                         weight: 1.5,
                         dashArray: '4 4',
                       }}
@@ -668,12 +669,12 @@ export function DisasterMapPage({
                       gnssResult.fix.coordinates.lat,
                       gnssResult.fix.coordinates.lng,
                     ]}
-                    icon={createSymbolIcon('gnss', '#38bdf8')}
+                    icon={createSymbolIcon('gnss', '#1d4ed8')}
                   >
                     <Popup>
                       <div className="text-xs space-y-1 max-w-[230px]">
-                        <p className="font-semibold text-sky-300">
-                          Your Device Location (GNSS / NavIC-Aware)
+                        <p className="font-semibold text-blue-900">
+                          Device Location (GNSS / NavIC-Compatible)
                         </p>
                         <p className="font-mono">
                           {gnssResult.fix.coordinates.lat.toFixed(6)},{' '}
@@ -683,9 +684,7 @@ export function DisasterMapPage({
                           Accuracy: ±{gnssResult.fix.accuracyMeters ?? '?'} m (
                           {gnssResult.fix.accuracyQuality})
                         </p>
-                        <p className="text-slate-400">
-                          {gnssResult.disclosure}
-                        </p>
+                        <p className="text-slate-600">{gnssResult.disclosure}</p>
                       </div>
                     </Popup>
                   </Marker>
@@ -714,9 +713,11 @@ export function DisasterMapPage({
                     >
                       <Popup>
                         <div className="text-xs space-y-1.5 max-w-[240px]">
-                          <p className="font-semibold">{inc.incidentName}</p>
+                          <p className="font-semibold text-slate-900">
+                            {inc.incidentName}
+                          </p>
                           {inc.regionContext?.districtName && (
-                            <p className="text-sky-300">
+                            <p className="text-blue-900 font-medium">
                               District: {inc.regionContext.districtName},{' '}
                               {inc.regionContext.regionName}
                             </p>
@@ -729,19 +730,19 @@ export function DisasterMapPage({
                             Priority: {inc.priorityAssessment?.score ?? '-'}
                             /100 ({inc.priorityAssessment?.category ?? '-'})
                           </p>
-                          <p className="text-slate-300">
+                          <p className="text-slate-700">
                             {GEOLOCATION_LABELS[inc.geolocationStatus]}
                           </p>
                           <p
-                            className={`font-medium ${
+                            className={`font-semibold ${
                               inc.dataMode === 'demo_simulated'
-                                ? 'text-amber-300'
-                                : 'text-emerald-300'
+                                ? 'text-amber-800'
+                                : 'text-emerald-800'
                             }`}
                           >
                             {inc.dataMode === 'demo_simulated'
-                              ? 'DEMO / SIMULATED DATA'
-                              : 'LIVE GEMINI AI ANALYSIS'}
+                              ? 'Sample data'
+                              : 'Gemini assessment'}
                           </p>
                         </div>
                       </Popup>
@@ -751,56 +752,54 @@ export function DisasterMapPage({
             </MapContainer>
           </div>
 
-          {/* Map Legend distinguishing Real vs Simulated Data & Distinct Symbols */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2.5 text-xs text-slate-300">
+          {/* Map Legend */}
+          <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-xs space-y-2.5 text-xs text-slate-700">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <span className="font-semibold text-slate-200">
-                Symbol Legend:
+              <span className="font-semibold text-slate-900">Map Symbols:</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-3 w-3 rotate-45 bg-red-700 border border-white shadow-xs" />
+                <span>Critical Incident</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-3 w-3 rotate-45 bg-red-500 border border-white" />
-                <span>Critical Incident (Diamond)</span>
+                <span className="inline-block h-3 w-3 rotate-45 bg-orange-700 border border-white shadow-xs" />
+                <span>High-Priority Incident</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-3 w-3 rotate-45 bg-amber-500 border border-white" />
-                <span>High-Risk Incident</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-sm bg-emerald-500 text-[9px] font-bold text-white border border-white">
+                <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-sm bg-emerald-700 text-[9px] font-bold text-white">
                   +
                 </span>
-                <span>Hospital (Demo Ref)</span>
+                <span>Hospital (Sample Ref)</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-sm bg-indigo-500 text-[9px] font-bold text-white border border-white">
+                <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-sm bg-indigo-800 text-[9px] font-bold text-white">
                   S
                 </span>
-                <span>Shelter (Demo Ref)</span>
+                <span>Shelter (Sample Ref)</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-sm bg-orange-500 text-[9px] font-bold text-white border border-white">
+                <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-sm bg-orange-700 text-[9px] font-bold text-white">
                   F
                 </span>
-                <span>Fire Station (Demo Ref)</span>
+                <span>Fire Station (Sample Ref)</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-full bg-sky-500 border border-slate-900" />
-                <span>Resource (Demo)</span>
+                <span className="h-3 w-3 rounded-full bg-blue-700 border border-white" />
+                <span>Resource Depot (Sample)</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-full bg-sky-400 ring-2 ring-sky-400/40 border border-white" />
-                <span>Device GNSS Fix</span>
+                <span className="h-3 w-3 rounded-full bg-blue-700 ring-2 ring-blue-300 border border-white" />
+                <span>Device GNSS Location</span>
               </span>
             </div>
 
-            <div className="border-t border-slate-800 pt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-[11px] text-slate-400">
+            <div className="border-t border-slate-200 pt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-[11px] text-slate-600">
               <span>
-                <strong className="text-sky-300">Real / Authoritative:</strong>{' '}
-                OSM Basemap, Tamil Nadu State &amp; District GeoJSON, Live Gemini AI Incidents, OSRM Roads, Device GNSS Fix.
+                <strong className="text-slate-900">Authoritative / Live:</strong>{' '}
+                OpenStreetMap basemap, Tamil Nadu state &amp; district GeoJSON, Gemini assessment incidents, OSRM routing, device GNSS location.
               </span>
               <span>
-                <strong className="text-amber-300">Simulated / Demo (Dashed):</strong>{' '}
-                Demo Incidents, Approximate Risk Envelopes, Reference Facilities &amp; Road Overlays.
+                <strong className="text-amber-900">Sample Data (Dashed):</strong>{' '}
+                Sample training incidents, approximate affected envelopes, placeholder facilities &amp; road overlays.
               </span>
             </div>
           </div>
@@ -809,43 +808,44 @@ export function DisasterMapPage({
         {/* Right Side Inspection Panel */}
         <aside className="lg:col-span-4 space-y-4">
           {selectedIncident ? (
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-4">
+            <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-xs space-y-4">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-xs font-mono text-slate-400">
+                  <p className="text-xs font-mono text-slate-500">
                     {selectedIncident.incidentId}
                   </p>
-                  <h2 className="text-base font-bold text-slate-100 mt-0.5">
+                  <h2 className="text-base font-bold text-slate-900 mt-0.5">
                     {selectedIncident.incidentName}
                   </h2>
                 </div>
                 <StatusBadge
                   level={
-                    selectedIncident.priorityAssessment?.category ??
-                    'Monitoring'
+                    selectedIncident.priorityAssessment?.category ?? 'Monitoring'
                   }
                 />
               </div>
 
               {selectedIncident.dataMode === 'demo_simulated' ? (
-                <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
-                  DEMO / SIMULATED DATA — Sample coordinates and facilities are illustrative Tamil Nadu fixtures, not real emergency dispatches.
+                <div className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-950 font-medium">
+                  Sample data — not live operational information. Coordinates and reference facilities are illustrative Tamil Nadu fixtures.
                 </div>
               ) : (
-                <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200">
-                  LIVE GEMINI AI ASSESSMENT — Visual analysis derived from uploaded imagery; reference facilities remain simulated placeholders unless live GIS is connected.
+                <div className="rounded-md border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs text-emerald-950 font-medium">
+                  Gemini Assessment — visual findings generated from uploaded imagery; reference facilities remain sample placeholders unless live GIS is connected.
                 </div>
               )}
 
-              <div className="text-xs space-y-1.5 text-slate-300">
+              <div className="text-xs space-y-1.5 text-slate-700">
                 <p>
-                  <span className="text-slate-400">Location:</span>{' '}
+                  <span className="font-semibold text-slate-900">Location:</span>{' '}
                   {selectedIncident.location}
                 </p>
                 {selectedIncident.regionContext && (
                   <p>
-                    <span className="text-slate-400">Region / District:</span>{' '}
-                    <span className="text-sky-300 font-medium">
+                    <span className="font-semibold text-slate-900">
+                      Region / District:
+                    </span>{' '}
+                    <span className="text-blue-900 font-semibold">
                       {selectedIncident.regionContext.districtName
                         ? `${selectedIncident.regionContext.districtName}, `
                         : ''}
@@ -854,9 +854,11 @@ export function DisasterMapPage({
                   </p>
                 )}
                 <p>
-                  <span className="text-slate-400">Coordinates:</span>{' '}
+                  <span className="font-semibold text-slate-900">
+                    Coordinates:
+                  </span>{' '}
                   {selectedIncident.coordinates ? (
-                    <span className="font-mono">
+                    <span className="font-mono text-slate-900">
                       {selectedIncident.coordinates.lat.toFixed(5)},{' '}
                       {selectedIncident.coordinates.lng.toFixed(5)}
                     </span>
@@ -867,13 +869,15 @@ export function DisasterMapPage({
                 {selectedIncident.gnssAccuracyMeters !== undefined &&
                   selectedIncident.gnssAccuracyMeters !== null && (
                     <p>
-                      <span className="text-slate-400">GNSS Accuracy:</span>{' '}
+                      <span className="font-semibold text-slate-900">
+                        GNSS Accuracy:
+                      </span>{' '}
                       <span className="font-mono">
                         ±{selectedIncident.gnssAccuracyMeters} m
                       </span>
                     </p>
                   )}
-                <p className="text-slate-400">
+                <p className="text-slate-600">
                   {GEOLOCATION_LABELS[selectedIncident.geolocationStatus]}
                 </p>
               </div>
@@ -890,54 +894,54 @@ export function DisasterMapPage({
               {/* Routing Action */}
               {selectedIncident.coordinates &&
                 selectedIncident.nearbyFacilities.length > 0 && (
-                  <div className="space-y-2 border-t border-slate-800 pt-3">
+                  <div className="space-y-2 border-t border-slate-200 pt-3">
                     <button
                       type="button"
                       onClick={handleComputeRouteToHospital}
                       disabled={routeLoading}
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-2 text-xs font-medium text-sky-300 hover:bg-sky-500/20 disabled:opacity-50"
+                      className="min-h-[38px] w-full inline-flex items-center justify-center gap-2 rounded-md border border-blue-700 bg-white px-3 py-2 text-xs font-semibold text-blue-800 hover:bg-blue-50 disabled:opacity-50"
                     >
                       {routeLoading ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                       ) : (
-                        <Navigation className="h-3.5 w-3.5" />
+                        <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
                       )}
-                      <span>Compute Route to Nearest Reference Facility</span>
+                      <span>Calculate Route to Nearest Reference Facility</span>
                     </button>
                     {activeRoute && (
-                      <div className="rounded-lg border border-slate-800 bg-slate-950 p-3 text-xs space-y-1">
-                        <p className="font-semibold text-sky-300">
+                      <div className="rounded-md border border-slate-200 bg-slate-50 p-3 text-xs space-y-1">
+                        <p className="font-semibold text-blue-900">
                           {activeRoute.provider}
                         </p>
-                        <p className="font-mono text-slate-200">
+                        <p className="font-mono font-semibold text-slate-900">
                           Distance: {activeRoute.distanceKm} km
                           {activeRoute.durationMinutes !== null
                             ? ` · Est. ${activeRoute.durationMinutes} min`
                             : ''}
                         </p>
-                        <p className="text-slate-400">{activeRoute.note}</p>
+                        <p className="text-slate-600">{activeRoute.note}</p>
                       </div>
                     )}
                   </div>
                 )}
 
-              <div className="border-t border-slate-800 pt-3">
-                <h3 className="text-xs font-semibold text-slate-400 mb-2">
-                  Detected Visual Features ({selectedIncident.detections.length})
+              <div className="border-t border-slate-200 pt-3">
+                <h3 className="text-xs font-semibold text-slate-800 mb-2">
+                  Assessment Findings ({selectedIncident.detections.length})
                 </h3>
                 <ul className="space-y-2 text-xs">
                   {selectedIncident.detections.map((d) => (
                     <li
                       key={d.detectionId}
-                      className="rounded-lg border border-slate-800 bg-slate-950/60 p-2.5"
+                      className="rounded-md border border-slate-200 bg-slate-50 p-2.5"
                     >
-                      <div className="flex items-center justify-between font-medium text-slate-200">
+                      <div className="flex items-center justify-between font-semibold text-slate-900">
                         <span>{d.objectClass}</span>
-                        <span className="font-mono text-sky-300">
+                        <span className="font-mono text-blue-800">
                           {Math.round(d.confidence * 100)}%
                         </span>
                       </div>
-                      <p className="text-slate-400 mt-1">
+                      <p className="text-slate-700 mt-1">
                         {d.evidenceDescription}
                       </p>
                     </li>
@@ -948,15 +952,15 @@ export function DisasterMapPage({
           ) : null}
 
           {ungeolocatedIncidents.length > 0 && (
-            <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-semibold text-amber-300">
+            <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 space-y-2">
+              <div className="flex items-center gap-2 text-xs font-semibold text-amber-950">
                 <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>
-                  Ungeolocated Incidents ({ungeolocatedIncidents.length})
+                  Incidents Without Coordinates ({ungeolocatedIncidents.length})
                 </span>
               </div>
-              <p className="text-xs text-slate-400">
-                These incidents lack verified or supplied coordinates and are omitted from map pins rather than inventing locations.
+              <p className="text-xs text-amber-900">
+                These incidents have no verified or supplied coordinates and are excluded from map pins rather than estimating locations.
               </p>
               <ul className="space-y-1 text-xs">
                 {ungeolocatedIncidents.map((u) => (
@@ -964,7 +968,7 @@ export function DisasterMapPage({
                     <button
                       type="button"
                       onClick={() => onSelectIncident(u.incidentId)}
-                      className="text-sky-400 hover:underline text-left"
+                      className="text-blue-900 font-semibold hover:underline text-left"
                     >
                       {u.incidentName} ({u.location})
                     </button>

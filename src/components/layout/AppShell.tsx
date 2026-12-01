@@ -1,7 +1,8 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Activity,
-  Bot,
+  ArrowLeft,
+  ClipboardList,
   Crosshair,
   FileSpreadsheet,
   LayoutDashboard,
@@ -35,14 +36,14 @@ const NAV_ITEMS: Array<{
   label: string;
   icon: typeof LayoutDashboard;
 }> = [
-  { id: 'command-center', label: 'Command Center', icon: LayoutDashboard },
-  { id: 'analysis', label: 'Analysis Workspace', icon: Activity },
-  { id: 'map', label: 'Interactive Map', icon: MapIcon },
-  { id: 'agents', label: 'AI Agent Pipeline', icon: Bot },
-  { id: 'resources', label: 'Resource Planning', icon: PackageCheck },
+  { id: 'command-center', label: 'Disaster Operations Dashboard', icon: LayoutDashboard },
+  { id: 'analysis', label: 'Image & Video Assessment', icon: Activity },
+  { id: 'map', label: 'Incident Map', icon: MapIcon },
+  { id: 'agents', label: 'Assessment Workflow', icon: ClipboardList },
+  { id: 'resources', label: 'Resource Recommendations', icon: PackageCheck },
   { id: 'georef', label: 'Georeferencing', icon: Crosshair },
-  { id: 'reports', label: 'Reports & Export', icon: FileSpreadsheet },
-  { id: 'integrations', label: 'Integrations', icon: Settings2 },
+  { id: 'reports', label: 'Assessment Reports', icon: FileSpreadsheet },
+  { id: 'integrations', label: 'System & Data Sources', icon: Settings2 },
 ];
 
 export function AppShell({
@@ -60,13 +61,35 @@ export function AppShell({
 }: AppShellProps) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const region = getOperationalRegion(activeRegionId);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(false);
 
   const selectedIncident = incidents.find(
     (i) => i.incidentId === selectedIncidentId
   );
 
   const pageTitle =
-    NAV_ITEMS.find((n) => n.id === activePage)?.label ?? 'Command Center';
+    NAV_ITEMS.find((n) => n.id === activePage)?.label ??
+    'Disaster Operations Dashboard';
+
+  useEffect(() => {
+    if (mobileNavOpen) {
+      wasOpenRef.current = true;
+      window.requestAnimationFrame(() => closeBtnRef.current?.focus());
+      const handleKey = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          setMobileNavOpen(false);
+        }
+      };
+      window.addEventListener('keydown', handleKey);
+      return () => window.removeEventListener('keydown', handleKey);
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      menuBtnRef.current?.focus();
+    }
+  }, [mobileNavOpen]);
 
   const handleNavClick = (id: AppPageId) => {
     onNavigate(id);
@@ -74,42 +97,56 @@ export function AppShell({
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col lg:flex-row">
+      {/* Skip to main content for keyboard & screen-reader users */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-[#0F2744] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+
       {/* Mobile Sidebar Backdrop */}
       {mobileNavOpen && (
         <div
-          className="fixed inset-0 z-40 bg-slate-950/80 lg:hidden"
+          className="fixed inset-0 z-40 bg-slate-900/50 lg:hidden"
           onClick={() => setMobileNavOpen(false)}
           aria-hidden="true"
         />
       )}
 
-      {/* Sidebar Navigation */}
+      {/* Restrained Navy Operational Sidebar */}
       <aside
+        id="primary-sidebar"
         aria-label="Primary workspace navigation"
-        className={`fixed inset-y-0 left-0 z-50 w-64 shrink-0 border-r border-slate-800 bg-slate-900 flex flex-col transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 w-72 shrink-0 border-r border-[#0A1B30] bg-[#0F2744] text-slate-100 flex flex-col transition-transform duration-200 lg:static lg:translate-x-0 ${
           mobileNavOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex h-16 items-center justify-between border-b border-slate-800 px-5">
-          <a
-            href="#command-center"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('command-center');
-            }}
-            className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-100 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sky-400"
-          >
-            <ShieldAlert className="h-5 w-5 text-sky-400 shrink-0" aria-hidden="true" />
-            <span>AegisGrid</span>
-          </a>
+        <div className="flex h-16 items-center justify-between border-b border-white/15 px-5">
           <button
+            type="button"
+            onClick={() => handleNavClick('command-center')}
+            className="flex items-center gap-2.5 text-left text-white focus-visible:outline-2 focus-visible:outline-white"
+          >
+            <ShieldAlert className="h-5 w-5 text-blue-200 shrink-0" aria-hidden="true" />
+            <div>
+              <span className="block text-base font-bold tracking-tight leading-none">
+                AegisGrid
+              </span>
+              <span className="block text-[11px] font-medium text-blue-200 mt-1">
+                {region.shortName} Operations
+              </span>
+            </div>
+          </button>
+          <button
+            ref={closeBtnRef}
             type="button"
             onClick={() => setMobileNavOpen(false)}
             aria-label="Close navigation menu"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-slate-100 lg:hidden"
+            className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-md text-blue-100 hover:bg-white/10 hover:text-white lg:hidden"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -123,32 +160,37 @@ export function AppShell({
                 type="button"
                 onClick={() => handleNavClick(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sky-400 ${
+                className={`w-full min-h-[42px] flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors text-left focus-visible:outline-2 focus-visible:outline-white ${
                   isActive
-                    ? 'bg-sky-500/15 text-sky-300 border border-sky-500/30'
-                    : 'text-slate-300 hover:bg-slate-800/80 hover:text-slate-100 border border-transparent'
+                    ? 'bg-white text-[#0F2744] font-semibold shadow-xs'
+                    : 'text-slate-100 hover:bg-white/10 hover:text-white'
                 }`}
               >
-                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <Icon
+                  className={`h-4 w-4 shrink-0 ${
+                    isActive ? 'text-[#0F2744]' : 'text-blue-200'
+                  }`}
+                  aria-hidden="true"
+                />
                 <span className="truncate">{item.label}</span>
               </button>
             );
           })}
         </nav>
 
-        <div className="border-t border-slate-800 p-4 space-y-3 text-xs">
+        <div className="border-t border-white/15 p-4 space-y-3 text-xs bg-[#0B1E36]">
           <div>
             <label
               htmlFor="active-incident-select"
-              className="block font-medium text-slate-400 mb-1.5"
+              className="block font-medium text-blue-100 mb-1.5"
             >
-              Active Incident Context
+              Active Incident Record
             </label>
             <select
               id="active-incident-select"
               value={selectedIncidentId}
               onChange={(e) => onSelectIncident(e.target.value)}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-slate-100 focus:border-sky-500 focus:outline-none"
+              className="w-full min-h-[38px] rounded-md border border-slate-500 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900"
             >
               {incidents.map((inc) => (
                 <option key={inc.incidentId} value={inc.incidentId}>
@@ -157,35 +199,50 @@ export function AppShell({
               ))}
             </select>
           </div>
-          <div className="text-slate-400 leading-relaxed">
-            Decision-support system only. Human approval required before field dispatch.
-          </div>
+          <p className="text-[11px] text-blue-100 leading-relaxed">
+            Decision-support tool only. Field dispatch requires authorized officer approval.
+          </p>
         </div>
       </aside>
 
       {/* Main Content Shell */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Clean Top Header Bar */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-slate-800 bg-slate-950/95 px-4 sm:px-6 backdrop-blur">
+        {/* Clean Light Top Header Bar */}
+        <header className="sticky top-0 z-30 flex min-h-16 flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-2.5 sm:px-6">
           <div className="flex items-center gap-3 min-w-0">
             <button
+              ref={menuBtnRef}
               type="button"
               onClick={() => setMobileNavOpen(true)}
               aria-label="Open navigation menu"
-              className="rounded-lg p-2 text-slate-300 hover:bg-slate-800 lg:hidden focus-visible:outline-2 focus-visible:outline-sky-400"
+              aria-expanded={mobileNavOpen}
+              aria-controls="primary-sidebar"
+              className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 lg:hidden"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
+
+            {activePage !== 'command-center' && (
+              <button
+                type="button"
+                onClick={() => onNavigate('command-center')}
+                className="min-h-[36px] inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100 whitespace-nowrap shrink-0"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Back to Dashboard</span>
+              </button>
+            )}
+
             <div className="flex items-center gap-2 min-w-0 text-sm">
-              <span className="font-semibold text-slate-100 truncate">
+              <span className="font-semibold text-slate-900 truncate">
                 {pageTitle}
               </span>
               {selectedIncident && (
                 <>
-                  <span className="hidden sm:inline text-slate-600" aria-hidden="true">
+                  <span className="hidden md:inline text-slate-400" aria-hidden="true">
                     /
                   </span>
-                  <span className="hidden sm:inline text-slate-400 truncate max-w-[260px]">
+                  <span className="hidden md:inline text-slate-600 truncate max-w-[260px]">
                     {selectedIncident.incidentName}
                   </span>
                 </>
@@ -196,59 +253,76 @@ export function AppShell({
           <button
             type="button"
             onClick={() => onNavigate('analysis')}
-            className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-sm font-medium text-white hover:bg-sky-500 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sky-400"
+            className="min-h-[40px] inline-flex items-center gap-2 rounded-md bg-[#0F2744] px-4 py-2 text-sm font-semibold text-white hover:bg-[#173963] transition-colors whitespace-nowrap shrink-0"
           >
             <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>New Analysis</span>
+            <span>New Assessment</span>
           </button>
         </header>
 
-        {/* Workspace Mode & Data Provenance Toolbar (below top bar) */}
-        <div className="border-b border-slate-800 bg-slate-900/60 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2 p-1 rounded-lg bg-slate-950 border border-slate-800">
+        {/* Compact Operational Mode & Technical Status Bar */}
+        <div className="border-b border-slate-200 bg-slate-100 px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div
+            className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white p-0.5"
+            role="group"
+            aria-label="Assessment execution mode"
+          >
             <button
               type="button"
               onClick={() => onModeChange('live')}
-              className={`px-3 py-1 rounded-md font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sky-400 ${
+              aria-pressed={operatingMode === 'live'}
+              className={`min-h-[32px] px-3 py-1 rounded text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 operatingMode === 'live'
-                  ? 'bg-sky-500/20 text-sky-300 border border-sky-500/30'
-                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                  ? 'bg-[#0F2744] text-white'
+                  : 'text-slate-700 hover:bg-slate-100'
               }`}
             >
-              Live AI Mode (Gemini)
+              Gemini Assessment Mode
             </button>
             <button
               type="button"
               onClick={() => onModeChange('demo')}
-              className={`px-3 py-1 rounded-md font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sky-400 ${
+              aria-pressed={operatingMode === 'demo'}
+              className={`min-h-[32px] px-3 py-1 rounded text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 operatingMode === 'demo'
-                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                  ? 'bg-amber-100 text-amber-950 border border-amber-400'
+                  : 'text-slate-700 hover:bg-slate-100'
               }`}
             >
-              Demo Mode (Optional Fallback)
+              Demo Mode (Sample Fallback)
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-slate-300">
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1 text-sky-300 font-medium">
+          <div className="flex flex-wrap items-center gap-3 text-slate-700">
+            <span className="font-medium text-slate-800">
               Region: {region.name}
             </span>
+            <span className="text-slate-400" aria-hidden="true">
+              |
+            </span>
             {operatingMode === 'demo' ? (
-              <span className="font-medium text-amber-300">
-                DEMO / SIMULATED DATA fallback active — switch to Live AI Mode for real Gemini analysis
+              <span className="font-semibold text-amber-900">
+                Sample data fallback active — switch to Gemini Assessment Mode for live image review
               </span>
             ) : (
-              <span className={geminiConfigured ? 'text-emerald-300' : 'text-amber-300'}>
+              <span
+                className={`font-medium ${
+                  geminiConfigured ? 'text-emerald-800' : 'text-amber-900'
+                }`}
+              >
                 {geminiConfigured
-                  ? `Live Gemini connected (${geminiModel}) · Server-side execution`
-                  : 'Gemini API key not configured on server — live analysis requires GEMINI_API_KEY'}
+                  ? `Gemini API Connection: Ready (${geminiModel})`
+                  : 'Gemini API Connection: Server key not configured'}
               </span>
             )}
           </div>
         </div>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto focus:outline-none"
+        >
           {children}
         </main>
       </div>
